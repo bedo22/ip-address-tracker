@@ -1,0 +1,19 @@
+#!/bin/sh
+# Pre-commit hook: format all tracked files with Prettier.
+set -e
+
+if [ -n "${GITHUB_ACTIONS:-}" ] || [ -n "${CI:-}" ]; then
+  exit 0
+fi
+
+if [ ! -x node_modules/.bin/prettier ]; then
+  echo "pre-commit: prettier not installed, skipping. Run 'pnpm install' first." >&2
+  exit 0
+fi
+
+echo "pre-commit: formatting tracked files..."
+node_modules/.bin/prettier --write --ignore-unknown --log-level warn .
+
+git add -u
+
+echo "pre-commit: done."

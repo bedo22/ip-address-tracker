@@ -13,13 +13,11 @@
 const apiKey = import.meta.env.VITE_IPIFY_API_KEY
 
 if (!apiKey) {
-  throw new Error(
-    'VITE_IPIFY_API_KEY is missing. Copy .env.example to .env.local and set the key.',
-  )
+  throw new Error("VITE_IPIFY_API_KEY is missing. Copy .env.example to .env.local and set the key.")
 }
 
 export const config = {
   apiKey,
   /** Swap for a proxy origin (e.g. `/api/lookup`) to move the key server-side. */
-  ipifyBaseUrl: 'https://geo.ipify.org/api/v2/country,city',
+  ipifyBaseUrl: "https://geo.ipify.org/api/v2/country,city",
 } as const

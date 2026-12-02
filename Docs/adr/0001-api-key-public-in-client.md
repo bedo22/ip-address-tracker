@@ -12,7 +12,7 @@ the user searches.
 
 IPify authenticates with a single query parameter — `?apiKey=...` — on every
 request. There is no header auth, no signed request, no OAuth exchange. The key
-*is* the credential, and every request that uses it carries it in a URL.
+_is_ the credential, and every request that uses it carries it in a URL.
 
 Vite builds static files that execute on the client. Any variable prefixed
 `VITE_` is **inlined into the bundle at build time**. There is no runtime
@@ -40,7 +40,7 @@ the `apiKey=` query string on the first request. Obfuscation, base64, or
 fetching a config JSON at runtime all move the string, not the boundary.
 
 **Why still keep it out of git.** This is the part that is worth the effort,
-and it is *not* about hiding it from visitors:
+and it is _not_ about hiding it from visitors:
 
 - **Git history is permanent.** A committed key stays in history after
   deletion, unless history is rewritten. Keeping it out from the start avoids
@@ -62,14 +62,14 @@ comment in the code claiming otherwise is wrong.
 
 **Alternatives considered.**
 
-- *Commit the key to `src/config.ts`.* Rejected. It is equally public to
+- _Commit the key to `src/config.ts`._ Rejected. It is equally public to
   visitors, but puts the key permanently in history, exposes it to repository
   scanners, and makes rotation a code change. Simplicity was the only gain.
-- *A public CORS proxy* (`allorigins`, `cors-anywhere`, and similar). Rejected.
+- _A public CORS proxy_ (`allorigins`, `cors-anywhere`, and similar). Rejected.
   The key still travels through a third party's logs, and you inherit their
   rate limits, uptime, and ability to read it. Strictly worse than exposing it
   yourself.
-- *Obfuscating the key in the bundle.* Rejected. It is theater; the string is
+- _Obfuscating the key in the bundle._ Rejected. It is theater; the string is
   still recoverable.
 
 **The cost of being wrong is bounded.** The free tier is 1,000 credits at 2
@@ -134,10 +134,10 @@ Steps, in order:
    `wrangler secret put IPIFY_KEY`). It must appear nowhere in the repo and
    nowhere in the build output.
 3. **Validate and forward.** Accept only an IP or a domain, reject everything
-   else *before* spending a credit, forward to IPify, and return only the
+   else _before_ spending a credit, forward to IPify, and return only the
    fields the card needs.
-4. **Forward the visitor's IP explicitly.** IPify resolves *the calling
-   client's* public IP when `ipAddress` is omitted. Behind a proxy that is the
+4. **Forward the visitor's IP explicitly.** IPify resolves _the calling
+   client's_ public IP when `ipAddress` is omitted. Behind a proxy that is the
    Worker's egress IP, not your visitor's — so "show my own IP" breaks silently
    unless the function passes the real client IP itself.
 5. **Add a ceiling.** Per-IP rate limiting in the function, so one visitor

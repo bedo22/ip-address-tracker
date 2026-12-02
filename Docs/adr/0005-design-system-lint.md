@@ -15,15 +15,15 @@ so drift is corrected where it is generated rather than at review time.
 
 ## Rules enabled
 
-| Rule | What it stops |
-|---|---|
-| `shadcn/no-arbitrary-values` | `p-[13px]`, `w-[347px]` — keeps spacing and sizing on the theme scale |
-| `shadcn/no-raw-colors` | palette colours and undeclared tokens, so Gray 950, Gray 400, and the header gradient exist only as theme entries |
-| `shadcn/no-inline-styles` | inline styles — the Leaflet container gets a class instead |
+| Rule                         | What it stops                                                                                                     |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `shadcn/no-arbitrary-values` | `p-[13px]`, `w-[347px]` — keeps spacing and sizing on the theme scale                                             |
+| `shadcn/no-raw-colors`       | palette colours and undeclared tokens, so Gray 950, Gray 400, and the header gradient exist only as theme entries |
+| `shadcn/no-inline-styles`    | inline styles — the Leaflet container gets a class instead                                                        |
 
 ## Rule deliberately not enabled
 
-**`shadcn/no-restyle`.** This rule constrains the classes passed *to*
+**`shadcn/no-restyle`.** This rule constrains the classes passed _to_
 design-system components. This project must restyle shadcn's Button and Input
 substantially to match the Frontend Mentor design: a pill-shaped white search
 field, a square black submit button, a floating white card. Enabling the rule

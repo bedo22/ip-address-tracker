@@ -1,4 +1,4 @@
-import { config } from '@/config'
+import { config } from "@/config"
 
 export interface IpifyLocation {
   country?: string
@@ -29,11 +29,14 @@ export interface IpifyResponse {
  */
 export async function lookup(target?: string): Promise<IpifyResponse> {
   const url = new URL(config.ipifyBaseUrl)
-  url.searchParams.set('apiKey', config.apiKey)
+  url.searchParams.set("apiKey", config.apiKey)
 
-  if (target !== undefined && target.trim() !== '') {
+  if (target !== undefined && target.trim() !== "") {
     const query = target.trim()
-    url.searchParams.set(/^[\d.]+$/.test(query) || query.includes(':') ? 'ipAddress' : 'domain', query)
+    url.searchParams.set(
+      /^[\d.]+$/.test(query) || query.includes(":") ? "ipAddress" : "domain",
+      query,
+    )
   }
 
   const response = await fetch(url)

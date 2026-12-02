@@ -1,6 +1,6 @@
 # Two Ways to Stage a Project — A Field Guide
 
-*Personal reference · Last updated 2026-11-25*
+_Personal reference · Last updated 2026-11-25_
 
 > **Reading guide.** At ~4,900 words this is a reference document, not a read-through. Start with sections 0, 4, and 9; use section 7 when you want the "why."
 >
@@ -32,8 +32,8 @@
 
 There are two useful ways to break a project into stages, and they answer different questions:
 
-- **Model A — Execution stages:** *"What is the next smallest thing I can build and see working?"*
-- **Model B — Lifecycle stages:** *"What must be decided and written down before code, and who consumes each output?"*
+- **Model A — Execution stages:** _"What is the next smallest thing I can build and see working?"_
+- **Model B — Lifecycle stages:** _"What must be decided and written down before code, and who consumes each output?"_
 
 The question that chooses between them:
 
@@ -47,15 +47,15 @@ For the IP Address Tracker: **hybrid** — a short discovery gate, then A's buil
 
 ## 1. The two models at a glance
 
-| | **A — Execution stages** | **B — Lifecycle stages** |
-|---|---|---|
-| **Generator question** | What can I make work next? | What must be true before I build? |
-| **Unit of progress** | A working increment | A completed stage with an output |
-| **Optimizes for** | Feedback speed, momentum | Decision quality, coordination |
-| **Best when** | Solo, fixed spec, cheap rework | Team, unclear spec, expensive rework |
-| **Main risk** | Building on unexamined assumptions | Ceremony, late feedback |
-| **Proof of progress** | Working software | Artifacts and passed gates |
-| **Project-management family** | Iterative / incremental delivery | Predictive / stage-gate planning |
+|                               | **A — Execution stages**           | **B — Lifecycle stages**             |
+| ----------------------------- | ---------------------------------- | ------------------------------------ |
+| **Generator question**        | What can I make work next?         | What must be true before I build?    |
+| **Unit of progress**          | A working increment                | A completed stage with an output     |
+| **Optimizes for**             | Feedback speed, momentum           | Decision quality, coordination       |
+| **Best when**                 | Solo, fixed spec, cheap rework     | Team, unclear spec, expensive rework |
+| **Main risk**                 | Building on unexamined assumptions | Ceremony, late feedback              |
+| **Proof of progress**         | Working software                   | Artifacts and passed gates           |
+| **Project-management family** | Iterative / incremental delivery   | Predictive / stage-gate planning     |
 
 They are not rivals. B is a **planning altitude**; A is an **execution order**. You can use B's questions and still build in A's order.
 
@@ -63,19 +63,19 @@ They are not rivals. B is a **planning altitude**; A is an **execution order**. 
 
 ## 2. Model A — Execution stages
 
-**Generator question:** *"What is the next smallest thing I can build and see working?"*
+**Generator question:** _"What is the next smallest thing I can build and see working?"_
 
 ### The ladder
 
-| # | Stage (generic) | IP tracker example | Exit check |
-|---|---|---|---|
-| 1 | Setup | Repo, host, API key, stack | A blank page deploys |
-| 2 | Structure | Semantic HTML: form, card, map container | Content is readable without CSS |
-| 3 | Static styling | Tokens, layout, responsive, hover/focus | Matches design at 375px and 1440px |
-| 4 | Core integration | Leaflet map + marker | Map renders and recenters on demand |
-| 5 | Main behavior | Search by IP/domain; load own IP | All required user actions work end-to-end |
-| 6 | Hardening | Errors, loading, missing fields, accessibility | Failure paths verified, not just happy path |
-| 7 | Ship | Deploy, README, submit | Public URL + docs |
+| #   | Stage (generic)  | IP tracker example                             | Exit check                                  |
+| --- | ---------------- | ---------------------------------------------- | ------------------------------------------- |
+| 1   | Setup            | Repo, host, API key, stack                     | A blank page deploys                        |
+| 2   | Structure        | Semantic HTML: form, card, map container       | Content is readable without CSS             |
+| 3   | Static styling   | Tokens, layout, responsive, hover/focus        | Matches design at 375px and 1440px          |
+| 4   | Core integration | Leaflet map + marker                           | Map renders and recenters on demand         |
+| 5   | Main behavior    | Search by IP/domain; load own IP               | All required user actions work end-to-end   |
+| 6   | Hardening        | Errors, loading, missing fields, accessibility | Failure paths verified, not just happy path |
+| 7   | Ship             | Deploy, README, submit                         | Public URL + docs                           |
 
 ### Stage template
 
@@ -105,17 +105,17 @@ Done when: a binary, visible check
 
 ## 3. Model B — Lifecycle stages
 
-**Generator question:** *"What must be decided and written down before code, and who consumes each output?"*
+**Generator question:** _"What must be decided and written down before code, and who consumes each output?"_
 
 ### The ladder
 
-| # | Stage | Input | Output | Exit gate |
-|---|---|---|---|---|
-| 1 | Idea & Discovery | Brief, designs, API docs | Feature checklist, data contract, out-of-scope list, failure list | You can state what goes in and out without opening code |
-| 2 | Architecture & Data Specs | Contract, sample responses | Data flow, state shape, component boundaries, decision log | Every boundary has a named shape |
-| 3 | UI Layout & Static Build | Designs, structure | Responsive static UI | Design match with no real data |
-| 4 | Dynamic Integration | Static UI, contract, library | Working interactive app | End-to-end paths work |
-| 5 | Edge Cases, Polish & Deploy | Working app | Error/loading/accessibility handling, deployed site | Acceptance checklist passes |
+| #   | Stage                       | Input                        | Output                                                            | Exit gate                                               |
+| --- | --------------------------- | ---------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------- |
+| 1   | Idea & Discovery            | Brief, designs, API docs     | Feature checklist, data contract, out-of-scope list, failure list | You can state what goes in and out without opening code |
+| 2   | Architecture & Data Specs   | Contract, sample responses   | Data flow, state shape, component boundaries, decision log        | Every boundary has a named shape                        |
+| 3   | UI Layout & Static Build    | Designs, structure           | Responsive static UI                                              | Design match with no real data                          |
+| 4   | Dynamic Integration         | Static UI, contract, library | Working interactive app                                           | End-to-end paths work                                   |
+| 5   | Edge Cases, Polish & Deploy | Working app                  | Error/loading/accessibility handling, deployed site               | Acceptance checklist passes                             |
 
 ### Stage template
 
@@ -158,28 +158,28 @@ This is the **two-way door / one-way door** test:
 
 ### 4.2 The decision table
 
-| Factor | Lean **A** | Lean **B** |
-|---|---|---|
-| People | Solo | Team, stakeholders, reviewers |
-| Requirements | Fixed and clear | Unclear, negotiated, changing |
-| Cost of a wrong guess | Minutes to hours | Days, data loss, public contract |
-| Lifespan | Demo, challenge, throwaway | Product, library, long-lived service |
-| Coupling | Few integrations | Many systems, teams, or consumers |
-| Goal | Ship, learn by building | Learn process, coordinate, de-risk |
-| Spec source | Already written (README, docs) | Must be elicited and agreed |
+| Factor                | Lean **A**                     | Lean **B**                           |
+| --------------------- | ------------------------------ | ------------------------------------ |
+| People                | Solo                           | Team, stakeholders, reviewers        |
+| Requirements          | Fixed and clear                | Unclear, negotiated, changing        |
+| Cost of a wrong guess | Minutes to hours               | Days, data loss, public contract     |
+| Lifespan              | Demo, challenge, throwaway     | Product, library, long-lived service |
+| Coupling              | Few integrations               | Many systems, teams, or consumers    |
+| Goal                  | Ship, learn by building        | Learn process, coordinate, de-risk   |
+| Spec source           | Already written (README, docs) | Must be elicited and agreed          |
 
 ### 4.3 The problem-type test: Cynefin and Stacey
 
-The decision table asks about *consequences*. These two frameworks ask about *uncertainty*.
+The decision table asks about _consequences_. These two frameworks ask about _uncertainty_.
 
 **Cynefin** (Snowden & Boone) sorts problems into domains:
 
-| Domain | Cause and effect | Response | Staging implication |
-|---|---|---|---|
-| **Clear** | Obvious | Sense → categorise → respond; best practice | A is enough; plan lightly |
-| **Complicated** | Discoverable through analysis | Sense → analyse → respond; good practice | B-lite: discovery and a short architecture pass |
-| **Complex** | Only visible in hindsight | Probe → sense → respond; emergent practice | A with spikes and short feedback loops |
-| **Chaotic** | Unstable | Act → sense → respond | Stabilise first; neither ladder applies yet |
+| Domain          | Cause and effect              | Response                                    | Staging implication                             |
+| --------------- | ----------------------------- | ------------------------------------------- | ----------------------------------------------- |
+| **Clear**       | Obvious                       | Sense → categorise → respond; best practice | A is enough; plan lightly                       |
+| **Complicated** | Discoverable through analysis | Sense → analyse → respond; good practice    | B-lite: discovery and a short architecture pass |
+| **Complex**     | Only visible in hindsight     | Probe → sense → respond; emergent practice  | A with spikes and short feedback loops          |
+| **Chaotic**     | Unstable                      | Act → sense → respond                       | Stabilise first; neither ladder applies yet     |
 
 **Stacey matrix** plots **certainty** against **agreement**:
 
@@ -187,7 +187,7 @@ The decision table asks about *consequences*. These two frameworks ask about *un
 - Low certainty or low agreement → close to "complex"; iterate and learn.
 - Low both → chaotic; reduce turbulence before planning.
 
-Use these as a lens, not a label. Most real projects sit in more than one domain: the API contract may be *complicated*, the UI may be *clear*, and the user behaviour may be *complex*. Stage each part accordingly.
+Use these as a lens, not a label. Most real projects sit in more than one domain: the API contract may be _complicated_, the UI may be _clear_, and the user behaviour may be _complex_. Stage each part accordingly.
 
 ### 4.4 The constraint test: the Iron Triangle
 
@@ -251,13 +251,13 @@ If you can answer those five, discovery is closed. Do not write a separate archi
 
 ### Mapping B onto A
 
-| B stage | Satisfied by A stages |
-|---|---|
-| 1. Discovery | Setup + the 15-minute gate |
+| B stage                      | Satisfied by A stages                        |
+| ---------------------------- | -------------------------------------------- |
+| 1. Discovery                 | Setup + the 15-minute gate                   |
 | 2. Architecture & data specs | Folded into the contract mapping and stage 5 |
-| 3. Static build | Stages 2–3 |
-| 4. Integration | Stages 4–5 |
-| 5. Hardening & deploy | Stages 6–7 |
+| 3. Static build              | Stages 2–3                                   |
+| 4. Integration               | Stages 4–5                                   |
+| 5. Hardening & deploy        | Stages 6–7                                   |
 
 ---
 
@@ -269,16 +269,16 @@ Fixed spec (README), solo, cheap rework → A. But one external contract → a s
 
 ### Discovery output
 
-| Question | Answer |
-|---|---|
-| Which API? | IPify **Type 2: Country + City** — `GET /api/v2/country,city`. Type 1 lacks city and coordinates; Type 3 is deprecated. |
-| Fields? | `ip`, `location.{country, region, city, lat, lng, postalCode, timezone}`, `isp`, `as` |
-| Initial load? | Omit `ipAddress` and `domain`; API returns the visitor's IP |
-| Search? | Send **one** of `ipAddress` or `domain`; `domain` wins if both |
-| Browser-safe? | Yes — CORS `*` confirmed |
-| Cost? | 2 credits/request; 1,000 free = 500 lookups |
-| Errors? | 400, 401, 403, 422, 429, 5xx |
-| Activation? | Up to 2 minutes after signup |
+| Question      | Answer                                                                                                                  |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Which API?    | IPify **Type 2: Country + City** — `GET /api/v2/country,city`. Type 1 lacks city and coordinates; Type 3 is deprecated. |
+| Fields?       | `ip`, `location.{country, region, city, lat, lng, postalCode, timezone}`, `isp`, `as`                                   |
+| Initial load? | Omit `ipAddress` and `domain`; API returns the visitor's IP                                                             |
+| Search?       | Send **one** of `ipAddress` or `domain`; `domain` wins if both                                                          |
+| Browser-safe? | Yes — CORS `*` confirmed                                                                                                |
+| Cost?         | 2 credits/request; 1,000 free = 500 lookups                                                                             |
+| Errors?       | 400, 401, 403, 422, 429, 5xx                                                                                            |
+| Activation?   | Up to 2 minutes after signup                                                                                            |
 
 ### Decisions
 
@@ -325,7 +325,7 @@ These words are often used loosely. The distinctions matter:
 
 Model A is **incremental and iterative**: each stage adds a working slice, and you revisit earlier decisions when feedback arrives. Model B is **predictive/stage-gate**: decisions and artifacts are front-loaded. The hybrid is **risk-based**: predict only where the cost of being wrong is high, iterate everywhere else.
 
-"Waterfall vs Agile" is a false binary. Both stage work; they differ in *when* decisions are fixed and *how often* they are revisited.
+"Waterfall vs Agile" is a false binary. Both stage work; they differ in _when_ decisions are fixed and _how often_ they are revisited.
 
 ### 7.2 Stage-Gate
 
@@ -370,7 +370,7 @@ The common shorthand "good, fast, cheap — pick two" is a simplification, but t
 
 ### 7.6 Cost of change curve
 
-Barry Boehm's *Software Engineering Economics* (1981) popularised the idea that defects and changes become more expensive the later they are found.
+Barry Boehm's _Software Engineering Economics_ (1981) popularised the idea that defects and changes become more expensive the later they are found.
 
 The precise exponential curve is debated — continuous delivery and strong automated tests flatten it — but the direction is reliable:
 
@@ -405,11 +405,11 @@ A risk is an uncertain event with a probability and an impact. The basic loop:
 
 For a solo project, keep a **risk register** of three to five items:
 
-| Risk | Probability | Impact | Response |
-|---|---|---|---|
-| API field missing or different | Medium | High | Read docs, test one real response early |
-| Key exposed / credits exhausted | Medium | Medium | Free key, no reuse, accept for demo |
-| Mobile layout breaks | Medium | Low | Test 320px early, not at the end |
+| Risk                            | Probability | Impact | Response                                |
+| ------------------------------- | ----------- | ------ | --------------------------------------- |
+| API field missing or different  | Medium      | High   | Read docs, test one real response early |
+| Key exposed / credits exhausted | Medium      | Medium | Free key, no reuse, accept for demo     |
+| Mobile layout breaks            | Medium      | Low    | Test 320px early, not at the end        |
 
 **Risk-first ordering** means tackling the highest-probability × highest-impact unknown early. A **spike** — a timeboxed experiment whose only goal is to learn — is the standard tool.
 
@@ -492,24 +492,24 @@ Use a **spike** when the unknown is "can this even work?" Use a **walking skelet
 
 ### 7.17 Theory-to-practice summary
 
-| Concept | Core claim | Staging consequence |
-|---|---|---|
-| Predictive vs adaptive | Fix decisions early only when change is expensive | Match planning altitude to uncertainty |
-| Stage-Gate | Separate work from go/kill decisions | Give each stage a binary gate |
-| Cynefin | Different problem types need different responses | Clear → plan; complicated → analyse; complex → probe |
-| Stacey | Certainty and agreement both matter | Disagreement makes a "simple" project complex |
-| Iron Triangle | Scope, time, cost, quality trade off | Make the constraint explicit |
-| Cost of change | Late changes cost more | Front-load irreversible decisions |
-| Two-way doors | Reversible decisions should be fast | Do not bureaucratise Type 2 choices |
-| Risk management | Probability × impact | Attack the biggest risk first |
-| Rolling wave | Detail near, outline far | Do not over-plan the whole ladder |
-| Theory of Constraints | One bottleneck limits throughput | Stage order should attack it |
-| Planning fallacy | Estimates are optimistic | Use reference classes, buffers, timeboxes |
-| MoSCoW | Explicit priorities and exclusions | Keep a Won't list |
-| Definition of Done | Binary completion criteria | Close stages cleanly |
-| PDCA | Iterate through check | The gate is the Check step |
-| Sunk cost | Past costs are irrelevant | Kill dead ends |
-| Walking skeleton / spike | Reduce integration and knowledge risk early | Pull the thinnest end-to-end path forward |
+| Concept                  | Core claim                                        | Staging consequence                                  |
+| ------------------------ | ------------------------------------------------- | ---------------------------------------------------- |
+| Predictive vs adaptive   | Fix decisions early only when change is expensive | Match planning altitude to uncertainty               |
+| Stage-Gate               | Separate work from go/kill decisions              | Give each stage a binary gate                        |
+| Cynefin                  | Different problem types need different responses  | Clear → plan; complicated → analyse; complex → probe |
+| Stacey                   | Certainty and agreement both matter               | Disagreement makes a "simple" project complex        |
+| Iron Triangle            | Scope, time, cost, quality trade off              | Make the constraint explicit                         |
+| Cost of change           | Late changes cost more                            | Front-load irreversible decisions                    |
+| Two-way doors            | Reversible decisions should be fast               | Do not bureaucratise Type 2 choices                  |
+| Risk management          | Probability × impact                              | Attack the biggest risk first                        |
+| Rolling wave             | Detail near, outline far                          | Do not over-plan the whole ladder                    |
+| Theory of Constraints    | One bottleneck limits throughput                  | Stage order should attack it                         |
+| Planning fallacy         | Estimates are optimistic                          | Use reference classes, buffers, timeboxes            |
+| MoSCoW                   | Explicit priorities and exclusions                | Keep a Won't list                                    |
+| Definition of Done       | Binary completion criteria                        | Close stages cleanly                                 |
+| PDCA                     | Iterate through check                             | The gate is the Check step                           |
+| Sunk cost                | Past costs are irrelevant                         | Kill dead ends                                       |
+| Walking skeleton / spike | Reduce integration and knowledge risk early       | Pull the thinnest end-to-end path forward            |
 
 ---
 
@@ -548,15 +548,15 @@ For personal work, the constraint is often attention, not time. Limit work in pr
 
 ### Common failure modes
 
-| Symptom | Likely cause | Fix |
-|---|---|---|
-| Rework touches many files | Contract discovered late | Read the API/data shape first |
-| "80% done" for days | UI built, integration untouched | Spike the risky integration early |
-| Endless polish | No out-of-scope list | Name what is out before building |
-| Docs nobody reads | Artifact has no consumer | Delete it or fold it into code |
-| Can't start | Discovery not timeboxed | Set a 30-minute gate and decide |
-| Works locally, fails deployed | No early deploy | Deploy the blank page in stage 1 |
-| Stage never closes | Subjective gate | Rewrite the gate as a binary test |
+| Symptom                       | Likely cause                    | Fix                               |
+| ----------------------------- | ------------------------------- | --------------------------------- |
+| Rework touches many files     | Contract discovered late        | Read the API/data shape first     |
+| "80% done" for days           | UI built, integration untouched | Spike the risky integration early |
+| Endless polish                | No out-of-scope list            | Name what is out before building  |
+| Docs nobody reads             | Artifact has no consumer        | Delete it or fold it into code    |
+| Can't start                   | Discovery not timeboxed         | Set a 30-minute gate and decide   |
+| Works locally, fails deployed | No early deploy                 | Deploy the blank page in stage 1  |
+| Stage never closes            | Subjective gate                 | Rewrite the gate as a binary test |
 
 ### Signals you are over-processing
 
@@ -623,33 +623,33 @@ When scope grows, add a gate at the **next** boundary — do not retroactively d
 
 ## 10. Glossary
 
-| Term | Meaning |
-|---|---|
-| **Adaptive lifecycle** | A lifecycle that expects change and uses short feedback loops. |
-| **Artifact** | A written output that someone consumes. |
-| **Cost of change** | The increasing cost of modifying a system as it progresses. |
-| **Cynefin** | A sense-making framework for clear, complicated, complex, and chaotic problems. |
-| **Definition of Done** | A binary checklist for when work is complete. |
-| **Gate** | A go/kill decision point between stages. |
-| **Incremental** | Delivering in usable slices. |
-| **Iron Triangle** | The tradeoff among scope, time, cost, and quality. |
-| **Iterative** | Repeating cycles to refine understanding and output. |
-| **MoSCoW** | Must/Should/Could/Won't prioritisation. |
-| **MVP** | The smallest product that delivers the core value and validates assumptions. |
-| **PDCA** | Plan–Do–Check–Act; the improvement loop. |
-| **Planning fallacy** | The systematic tendency to underestimate time and cost. |
-| **Predictive lifecycle** | A plan-driven lifecycle with early fixed scope. |
-| **Reference class forecasting** | Estimating from the outcomes of similar past projects. |
-| **Risk register** | A short list of risks with probability, impact, and response. |
-| **Rolling wave planning** | Detailed near-term planning with outline far-term planning. |
-| **Spike** | A timeboxed investigation to reduce uncertainty. |
-| **Stage-Gate** | A process of stages separated by go/kill gates. |
-| **Stacey matrix** | A certainty-versus-agreement map for choosing a response. |
-| **Sunk cost** | Past costs that should not influence the next decision. |
-| **Theory of Constraints** | The idea that one bottleneck limits system throughput. |
-| **Two-way door** | A reversible decision; Type 1 is irreversible, Type 2 is reversible. |
-| **Walking skeleton** | The thinnest end-to-end implementation that works. |
-| **WBS** | Work Breakdown Structure; a hierarchical decomposition of work. |
+| Term                            | Meaning                                                                         |
+| ------------------------------- | ------------------------------------------------------------------------------- |
+| **Adaptive lifecycle**          | A lifecycle that expects change and uses short feedback loops.                  |
+| **Artifact**                    | A written output that someone consumes.                                         |
+| **Cost of change**              | The increasing cost of modifying a system as it progresses.                     |
+| **Cynefin**                     | A sense-making framework for clear, complicated, complex, and chaotic problems. |
+| **Definition of Done**          | A binary checklist for when work is complete.                                   |
+| **Gate**                        | A go/kill decision point between stages.                                        |
+| **Incremental**                 | Delivering in usable slices.                                                    |
+| **Iron Triangle**               | The tradeoff among scope, time, cost, and quality.                              |
+| **Iterative**                   | Repeating cycles to refine understanding and output.                            |
+| **MoSCoW**                      | Must/Should/Could/Won't prioritisation.                                         |
+| **MVP**                         | The smallest product that delivers the core value and validates assumptions.    |
+| **PDCA**                        | Plan–Do–Check–Act; the improvement loop.                                        |
+| **Planning fallacy**            | The systematic tendency to underestimate time and cost.                         |
+| **Predictive lifecycle**        | A plan-driven lifecycle with early fixed scope.                                 |
+| **Reference class forecasting** | Estimating from the outcomes of similar past projects.                          |
+| **Risk register**               | A short list of risks with probability, impact, and response.                   |
+| **Rolling wave planning**       | Detailed near-term planning with outline far-term planning.                     |
+| **Spike**                       | A timeboxed investigation to reduce uncertainty.                                |
+| **Stage-Gate**                  | A process of stages separated by go/kill gates.                                 |
+| **Stacey matrix**               | A certainty-versus-agreement map for choosing a response.                       |
+| **Sunk cost**                   | Past costs that should not influence the next decision.                         |
+| **Theory of Constraints**       | The idea that one bottleneck limits system throughput.                          |
+| **Two-way door**                | A reversible decision; Type 1 is irreversible, Type 2 is reversible.            |
+| **Walking skeleton**            | The thinnest end-to-end implementation that works.                              |
+| **WBS**                         | Work Breakdown Structure; a hierarchical decomposition of work.                 |
 
 ---
 
@@ -663,20 +663,20 @@ When scope grows, add a gate at the **next** boundary — do not retroactively d
 
 ## 12. Further reading
 
-- **Barry Boehm, *Software Engineering Economics* (1981)** — the cost-of-change curve and risk-driven planning.
-- **Robert G. Cooper, *Winning at New Products*** — Stage-Gate in practice.
-- **Dave Snowden & Mary Boone, "A Leader's Framework for Decision Making," *Harvard Business Review* (2007)** — Cynefin.
-- **Ralph Stacey, *Strategic Management and Organisational Dynamics*** — the certainty/agreement matrix.
+- **Barry Boehm, _Software Engineering Economics_ (1981)** — the cost-of-change curve and risk-driven planning.
+- **Robert G. Cooper, _Winning at New Products_** — Stage-Gate in practice.
+- **Dave Snowden & Mary Boone, "A Leader's Framework for Decision Making," _Harvard Business Review_ (2007)** — Cynefin.
+- **Ralph Stacey, _Strategic Management and Organisational Dynamics_** — the certainty/agreement matrix.
 - **Jeff Bezos, 2015 Amazon shareholder letter** — Type 1 and Type 2 decisions.
-- **Alistair Cockburn, *Crystal Clear* (2004)** — walking skeletons and human-powered methodology.
-- **Kent Beck, *Extreme Programming Explained* (1999)** — spikes and iterative development.
-- **Eliyahu Goldratt, *The Goal* (1984)** — Theory of Constraints.
-- **Daniel Kahneman, *Thinking, Fast and Slow* (2011)** — the planning fallacy and inside/outside views.
+- **Alistair Cockburn, _Crystal Clear_ (2004)** — walking skeletons and human-powered methodology.
+- **Kent Beck, _Extreme Programming Explained_ (1999)** — spikes and iterative development.
+- **Eliyahu Goldratt, _The Goal_ (1984)** — Theory of Constraints.
+- **Daniel Kahneman, _Thinking, Fast and Slow_ (2011)** — the planning fallacy and inside/outside views.
 - **Bent Flyvbjerg, "From Nobel Prize to Project Management" (2006)** — reference class forecasting.
-- **PMI, *PMBOK Guide* (7th ed.)** — predictive/adaptive lifecycles, WBS, rolling wave planning.
-- **Ken Schwaber & Jeff Sutherland, *The Scrum Guide* (2020)** — iterative/incremental delivery and Definition of Done.
-- **Donald Reinertsen, *The Principles of Product Development Flow* (2009)** — queues, WIP limits, and decision latency.
+- **PMI, _PMBOK Guide_ (7th ed.)** — predictive/adaptive lifecycles, WBS, rolling wave planning.
+- **Ken Schwaber & Jeff Sutherland, _The Scrum Guide_ (2020)** — iterative/incremental delivery and Definition of Done.
+- **Donald Reinertsen, _The Principles of Product Development Flow_ (2009)** — queues, WIP limits, and decision latency.
 
 ---
 
-*End of guide.*
+_End of guide._
