@@ -12,6 +12,7 @@ yarn.error.log*
 npm-debug.log*
 
 # Environment and secrets
+
 .env
 .env.local
 .env.development.local
@@ -38,3 +39,10 @@ npm-debug.log*
 *.pem
 .DS_Store
 Thumbs.db
+.freebuff
+.dsh*
+.temp
+.tmp
+.pnpm**
+.scaffold
+.npm-cache
