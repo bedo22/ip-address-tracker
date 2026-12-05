@@ -18,6 +18,9 @@ const buttonVariants = cva(
         destructive:
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
+        /** Square black submit control at the end of the search field (see design/). */
+        search:
+          "rounded-l-none rounded-r-xl bg-gray-950 px-6 text-primary-foreground hover:bg-gray-950/90 focus-visible:ring-gray-950/40",
       },
       size: {
         default:

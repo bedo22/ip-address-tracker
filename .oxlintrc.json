@@ -7,7 +7,8 @@
     "react/only-export-components": ["warn", { "allowConstantExport": true }],
     "shadcn/no-arbitrary-values": "error",
     "shadcn/no-raw-colors": "error",
-    "shadcn/no-inline-styles": "error"
+    "shadcn/no-inline-styles": "error",
+    "shadcn/no-restyle": "error"
   },
   "overrides": [
     {
