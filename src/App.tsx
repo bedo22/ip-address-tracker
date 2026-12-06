@@ -14,7 +14,7 @@ const FIELDS = [
 export default function App() {
   return (
     <div className="flex min-h-svh flex-col">
-      <header className="from-brand-start to-brand-end relative bg-linear-to-b px-6 pt-8 pb-32">
+      <header className="from-brand-start to-brand-end relative bg-linear-to-r px-6 pt-8 pb-32">
         <h1 className="mb-6 text-center text-3xl font-medium text-white">IP Address Tracker</h1>
 
         <form
@@ -33,7 +33,7 @@ export default function App() {
             placeholder="Search for any IP address or domain"
             variant="search"
           />
-          <Button type="submit" variant="search" size="lg" aria-label="Search">
+          <Button type="submit" variant="search" size="search" aria-label="Search">
             <img src="/ip-address-tracker/images/icon-arrow.svg" alt="" width={11} height={14} />
           </Button>
         </form>

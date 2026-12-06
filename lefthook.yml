@@ -1,0 +1,23 @@
+# Git hooks for this project.
+# Docs: https://lefthook.dev/configuration/
+#
+# pre-push is intentionally absent: it is added once the project has tests to
+# run. Prettier and Oxlint already gate the deploy in CI.
+#
+# Commands call node_modules/.bin directly rather than `pnpm exec`, because
+# hooks run under `sh` on Windows where pnpm is not on PATH.
+
+pre-commit:
+  # Serial, not parallel: the formatter rewrites files, and the linter must see
+  # the formatted result rather than race it on the same index.
+  parallel: false
+  jobs:
+    - name: format
+      glob: "*.{ts,tsx,js,jsx,json,css,md,yml,yaml}"
+      run: node_modules/.bin/prettier --write --ignore-unknown {staged_files}
+      # Re-stage what Prettier rewrote, so the commit holds the formatted text.
+      stage_fixed: true
+
+    - name: lint
+      glob: "*.{ts,tsx}"
+      run: node_modules/.bin/oxlint {staged_files}

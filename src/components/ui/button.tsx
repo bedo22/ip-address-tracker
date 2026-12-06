@@ -18,13 +18,15 @@ const buttonVariants = cva(
         destructive:
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
-        /** Square black submit control at the end of the search field (see design/). */
+        /** Owner of the search-field submit: colour only; dimensions live in `size`. */
         search:
-          "rounded-l-none rounded-r-xl bg-gray-950 px-6 text-primary-foreground hover:bg-gray-950/90 focus-visible:ring-gray-950/40",
+          "bg-gray-950 text-primary-foreground hover:bg-gray-950/90 focus-visible:ring-gray-950/40",
       },
       size: {
         default:
           "h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
+        /** Square submit block at the end of the search field (58px, from the design). */
+        search: "h-(--search-height) w-(--search-height) rounded-l-none rounded-r-xl px-0",
         xs: "h-6 gap-1 rounded-[min(var(--radius-md),10px)] px-2 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
         sm: "h-7 gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
         lg: "h-9 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",

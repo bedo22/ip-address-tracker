@@ -7,13 +7,13 @@ const cardVariants = cva("group/card flex flex-col", {
   variants: {
     variant: {
       default:
-        "bg-card text-card-foreground ring-foreground/10 gap-(--card-spacing) overflow-hidden rounded-xl py-(--card-spacing) text-sm ring-1 [--card-spacing:--spacing(4)] has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(3)] data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl",
+        "bg-card text-card-foreground ring-foreground/10 gap-(--card-spacing) overflow-hidden rounded-xl text-sm ring-1 has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl",
       /** The floating info panel that overlaps the header and the map. */
       floating: "bg-card text-card-foreground gap-0 rounded-xl px-6 py-8 shadow-lg",
     },
     size: {
-      default: "",
-      sm: "",
+      default: "[--card-spacing:--spacing(4)] py-(--card-spacing)",
+      sm: "[--card-spacing:--spacing(3)] py-(--card-spacing)",
     },
   },
   defaultVariants: {

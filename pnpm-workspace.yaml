@@ -1,1 +1,4 @@
+allowBuilds:
+  # lefthook's install script downloads its platform binary (Go).
+  lefthook: true
 cacheDir: E:\Freelancer\Frontend Mentor\ip-address-tracker-master\.pnpm-store\cache
