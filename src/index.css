@@ -77,9 +77,10 @@
   --color-gray-950: hsl(0 0% 17%);
   --color-gray-400: hsl(0 0% 58%);
 
-  /* Header gradient. Sampled from public/images/pattern-bg-desktop.png with
-     Pillow: it is a pure horizontal ramp, #453e99 at x=0 to #5f87f2 at x=1439.
-     The geometric lines are baked into that asset, not a separate layer. */
+  /* Header background. The measured gradient below the image is the fallback
+     for a slow or failed image load; the asset itself carries the geometric
+     pattern, which CSS cannot reproduce. Sampled with Pillow: #453e99 (left)
+     to #5f87f2 (right), horizontal. */
   --color-brand-start: #453e99;
   --color-brand-end: #5f87f2;
 
@@ -168,5 +169,27 @@
   }
   html {
     @apply font-sans;
+  }
+}
+
+@layer components {
+  /* The header artwork ships as an opaque image with the pattern baked in, so
+     it is used as-is rather than recreated in CSS. The measured gradient sits
+     underneath as a first-paint fallback. */
+  .header-pattern {
+    background-color: var(--color-brand-start);
+    background-image:
+      url("./assets/pattern-bg-mobile.png"),
+      linear-gradient(to right, var(--color-brand-start), var(--color-brand-end));
+    background-position: center;
+    background-size: cover;
+  }
+
+  @media (min-width: 48rem) {
+    .header-pattern {
+      background-image:
+        url("./assets/pattern-bg-desktop.png"),
+        linear-gradient(to right, var(--color-brand-start), var(--color-brand-end));
+    }
   }
 }
