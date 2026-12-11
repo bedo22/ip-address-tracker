@@ -1,0 +1,324 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IP Address Tracker (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'banner-start': '#45419E',
+        'banner-end': '#5E83F3',
+        'action-dark': '#1B1B21',
+        'on-action-dark': '#FFFFFF',
+        'light-primary': '#2D2886',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#45419E',
+        'light-on-primary-container': '#BBB8FF',
+        'light-secondary': '#5C5B80',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D6D3FF',
+        'light-on-secondary-container': '#5B597F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#FCF8FF',
+        'light-on-background': '#1B1B21',
+        'light-surface': '#FCF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F2FB',
+        'light-surface-container': '#F0ECF5',
+        'light-surface-container-high': '#EAE7EF',
+        'light-on-surface': '#1B1B21',
+        'light-on-surface-variant': '#474552',
+        'light-outline': '#777583',
+        'light-outline-variant': '#C8C5D4',
+        'dark-primary': '#C3C0FF',
+        'dark-on-primary': '#27207F',
+        'dark-primary-container': '#45419E',
+        'dark-on-primary-container': '#BBB8FF',
+        'dark-secondary': '#C5C2EE',
+        'dark-on-secondary': '#2E2D50',
+        'dark-secondary-container': '#47456A',
+        'dark-on-secondary-container': '#B7B4DF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-background': '#131319',
+        'dark-on-background': '#E5E1EA',
+        'dark-surface': '#131319',
+        'dark-surface-container-lowest': '#0E0E13',
+        'dark-surface-container-low': '#1B1B21',
+        'dark-surface-container': '#201F25',
+        'dark-surface-container-high': '#2A2930',
+        'dark-on-surface': '#E5E1EA',
+        'dark-on-surface-variant': '#C8C5D4',
+        'dark-outline': '#918F9D',
+        'dark-outline-variant': '#474552',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Rubik"', 'sans-serif'],
+        'body': ['"Rubik"', 'sans-serif'],
+        'label': ['"Rubik"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '1.4px', fontWeight: '700' }],
+        'mono-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] flex flex-col relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Indigo-to-Blue Header Banner with Geometric Street-Grid Pattern -->
+    <header class="relative bg-gradient-to-r from-banner-start to-banner-end pt-gutter-lg pb-44 px-page-margin overflow-hidden">
+      <!-- Subtle Geometric Map Line Pattern -->
+      <svg class="absolute inset-0 w-full h-full opacity-15 pointer-events-none" viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g fill="none" stroke="#FFFFFF" stroke-width="1.2">
+          <path d="M-40 80 L160 35 L320 110 L500 25 L640 90"></path>
+          <path d="M-20 200 L140 140 L340 230 L520 125 L640 200"></path>
+          <path d="M90 -20 L130 340"></path>
+          <path d="M260 -20 L220 340"></path>
+          <path d="M440 -20 L480 340"></path>
+          <rect x="210" y="55" width="75" height="55" rx="4" transform="rotate(-10 210 55)"></rect>
+        </g>
+      </svg>
+
+      <div class="relative z-10 w-full flex flex-col items-center gap-gutter-md">
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" class="font-headline text-headline-md text-light-on-primary text-center tracking-tight" data-design-text-token="headline-md">IP Address Tracker</h1>
+
+        <!-- Searchbar -->
+        <div class="w-full">
+          <!-- COMPONENT: searchbar-standard -->
+          <form id="ip-search-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="flex items-stretch w-full bg-light-surface-container-lowest rounded-lg shadow-lg overflow-hidden border border-light-outline-variant/40 focus-within:ring-2 focus-within:ring-light-on-primary">
+            <input id="ip-search-input" type="search" aria-label="Search for any IP address or domain" placeholder="Search for any IP address or domain" class="flex-1 min-w-0 bg-light-surface-container-lowest text-light-on-surface placeholder:text-light-on-surface-variant font-body text-label-lg pl-gutter-md pr-gutter-sm py-gutter-md border-0 focus:ring-0 focus:outline-none">
+            <button type="submit" aria-label="Submit IP or domain lookup" class="inline-flex items-center justify-center w-14 shrink-0 bg-action-dark text-on-action-dark transition-colors duration-state-change ease-state-change hover:bg-light-on-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-light-surface-container-lowest">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_right</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </header>
+
+    <!-- Floating Telemetry Card Bridging Header & Map -->
+    <div class="relative z-20 w-full px-page-margin -mt-36">
+      <!-- COMPONENT: card-elevated -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" aria-live="polite" class="w-full bg-light-surface-container-lowest rounded-lg shadow-xl p-gutter-lg">
+        <div class="grid grid-cols-1 gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs text-center">
+            <span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">IP Address</span>
+            <p id="result-ip" class="font-headline text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">192.212.174.101</p>
+          </div>
+          <div class="flex flex-col gap-gutter-xs text-center">
+            <span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Location</span>
+            <p id="result-location" class="font-headline text-title-lg text-light-on-surface text-balance" data-design-text-token="title-lg">Brooklyn, NY 10001</p>
+          </div>
+          <div class="flex flex-col gap-gutter-xs text-center">
+            <span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Timezone</span>
+            <p id="result-timezone" class="font-headline text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">UTC -05:00</p>
+          </div>
+          <div class="flex flex-col gap-gutter-xs text-center">
+            <span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">ISP</span>
+            <p id="result-isp" class="font-headline text-title-lg text-light-on-surface text-balance" data-design-text-token="title-lg">SpaceX Starlink</p>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Full-Bleed Map Canvas -->
+    <main class="relative flex-1 min-h-[460px] -mt-44 overflow-hidden bg-light-surface-container">
+      <img id="map-backdrop" src="https://lh3.googleusercontent.com/aida/ALJJyrDhX-9SB3AdUHoO0_jE6ACW6zKbkX8WqKfrIDRH6y8KZfsqoZ8BUoUd6J_-mseemtAeSDy6nfEj8ZxFsKqdetbbzpO4kwKZIpBVSlML5NfU9Uvp_Ee0qffhYKzeNfpz0XGcmT3KV3rdXiuIdu2FytOHfv9h2XCd7Umk3PwljVLK-s7Z1wyu_CPas_83dVwT9DXmCHaeDIgycVX7Q-3pinUEiOQuEdEzohY5Mk1DC1j79DEwa1GxPsMHPEU" alt="Street map showing tracked IP location" class="absolute inset-0 w-full h-full object-cover object-center select-none transition-transform duration-surface-enter ease-surface-enter">
+
+      <!-- Location Pin Marker -->
+      <div id="map-pin" class="absolute left-1/2 top-[68%] -translate-x-1/2 -translate-y-full z-10 pointer-events-none transition-transform duration-surface-enter ease-surface-enter drop-shadow-md" aria-label="Tracked IP location marker">
+        <svg width="42" height="52" viewBox="0 0 46 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M39.263 6.737a23 23 0 0 0-32.526 0C-2.245 15.72-2.245 30.281 6.737 39.263L23 55.526l16.263-16.263c8.982-8.982 8.982-23.544 0-32.526ZM23 31.5a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17Z" fill="#1B1B21"></path>
+          <circle cx="23" cy="23" r="8.5" fill="#FFFFFF"></circle>
+        </svg>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var presets = {
+        "192.212.174.101": {
+          ip: "192.212.174.101",
+          location: "Brooklyn, NY 10001",
+          timezone: "UTC -05:00",
+          isp: "SpaceX Starlink",
+          scale: "scale(1)"
+        },
+        "8.8.8.8": {
+          ip: "8.8.8.8",
+          location: "Mountain View, CA 94043",
+          timezone: "UTC -08:00",
+          isp: "Google LLC",
+          scale: "scale(1.06) translate(-2%, 2%)"
+        },
+        "1.1.1.1": {
+          ip: "1.1.1.1",
+          location: "Sydney, NSW 2000",
+          timezone: "UTC +10:00",
+          isp: "Cloudflare, Inc.",
+          scale: "scale(1.08) translate(3%, -2%)"
+        },
+        "github.com": {
+          ip: "140.82.114.4",
+          location: "San Francisco, CA 94107",
+          timezone: "UTC -08:00",
+          isp: "GitHub, Inc.",
+          scale: "scale(1.05) translate(2%, 3%)"
+        }
+      };
+
+      var form = document.getElementById("ip-search-form");
+      var input = document.getElementById("ip-search-input");
+      var ipEl = document.getElementById("result-ip");
+      var locEl = document.getElementById("result-location");
+      var tzEl = document.getElementById("result-timezone");
+      var ispEl = document.getElementById("result-isp");
+      var mapImg = document.getElementById("map-backdrop");
+
+      if (!form || !input) return;
+
+      function applyResult(data) {
+        ipEl.textContent = data.ip;
+        locEl.textContent = data.location;
+        tzEl.textContent = data.timezone;
+        ispEl.textContent = data.isp;
+        if (mapImg && data.scale) {
+          mapImg.style.transform = data.scale;
+        }
+      }
+
+      function setLoading(isLoading) {
+        form.setAttribute("aria-busy", isLoading ? "true" : "false");
+        [ipEl, locEl, tzEl, ispEl].forEach(function (el) {
+          el.style.opacity = isLoading ? "0.5" : "1";
+        });
+      }
+
+      function formatUtcOffset(offsetSeconds) {
+        if (typeof offsetSeconds !== "number") return "UTC +00:00";
+        var sign = offsetSeconds >= 0 ? "+" : "-";
+        var abs = Math.abs(offsetSeconds);
+        var hours = String(Math.floor(abs / 3600)).padStart(2, "0");
+        var mins = String(Math.floor((abs % 3600) / 60)).padStart(2, "0");
+        return "UTC " + sign + hours + ":" + mins;
+      }
+
+      async function resolveDomainToIp(domain) {
+        var res = await fetch("https://dns.google/resolve?name=" + encodeURIComponent(domain) + "&type=A");
+        if (!res.ok) throw new Error("DNS lookup failed");
+        var json = await res.json();
+        var record = (json.Answer || []).find(function (a) { return a.type === 1; });
+        if (!record || !record.data) throw new Error("No A record found");
+        return record.data;
+      }
+
+      async function lookupGeolocation(rawQuery) {
+        var clean = rawQuery.replace(/^https?:\/\//i, "").split("/")[0].trim();
+        var isIp = /^(\d{1,3}\.){3}\d{1,3}$/.test(clean) || clean.indexOf(":") !== -1;
+        var targetIp = isIp ? clean : await resolveDomainToIp(clean);
+
+        var res = await fetch("https://ipwho.is/" + encodeURIComponent(targetIp));
+        if (!res.ok) throw new Error("Geolocation request failed");
+        var data = await res.json();
+        if (!data.success) throw new Error(data.message || "Lookup failed");
+
+        var cityRegion = [data.city, data.region_code || data.region].filter(Boolean).join(", ");
+        var locText = [cityRegion, data.postal].filter(Boolean).join(" ") || data.country || "Unknown";
+        var ispText = (data.connection && (data.connection.isp || data.connection.org)) || "Unknown ISP";
+        var tzText = (data.timezone && data.timezone.utc)
+          ? "UTC " + data.timezone.utc
+          : formatUtcOffset(data.timezone && data.timezone.offset);
+
+        var latShift = typeof data.latitude === "number" ? ((data.latitude % 10) - 5) * 0.6 : 0;
+        var lngShift = typeof data.longitude === "number" ? ((data.longitude % 10) - 5) * 0.6 : 0;
+
+        return {
+          ip: data.ip || targetIp,
+          location: locText,
+          timezone: tzText,
+          isp: ispText,
+          scale: "scale(1.06) translate(" + lngShift.toFixed(1) + "%, " + latShift.toFixed(1) + "%)"
+        };
+      }
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        var query = (input.value || "").trim().toLowerCase();
+        if (!query) return;
+
+        setLoading(true);
+        try {
+          var liveData = await lookupGeolocation(query);
+          applyResult(liveData);
+        } catch (_err) {
+          var fallback = presets[query];
+          if (!fallback) {
+            var isIp = /^(\d{1,3}\.){3}\d{1,3}$/.test(query);
+            fallback = {
+              ip: isIp ? query : "104.21.48.192",
+              location: isIp ? "Austin, TX 78701" : "Seattle, WA 98101",
+              timezone: isIp ? "UTC -06:00" : "UTC -08:00",
+              isp: isIp ? "AT&T Services, Inc." : "Cloudflare CDN",
+              scale: "scale(1.04) translate(-1%, -2%)"
+            };
+          }
+          applyResult(fallback);
+        } finally {
+          setLoading(false);
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

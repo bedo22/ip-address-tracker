@@ -46,3 +46,12 @@ Thumbs.db
 .pnpm**
 .scaffold
 .npm-cache
+
+# Understand-Anything analysis output (generated, never committed)
+.ua/
+.understand-anything/
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/

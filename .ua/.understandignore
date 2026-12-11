@@ -7,6 +7,13 @@
 #   node_modules/, .git/, dist/, build/, obj/, *.lock, *.min.js, etc.
 #
 
+# --- Understand-Anything's own output (leave these ON) ---
+# Without these, a rescan re-analyzes the tool's own artifacts: the graph,
+# lessons, fingerprints and .trash-* scratch all become nodes in the next graph,
+# and the file count grows on every run (41 -> 65 was entirely these 22 files).
+.ua/
+.understand-anything/
+
 # --- From .gitignore (uncomment to exclude) ---
 
 # *.sketch
