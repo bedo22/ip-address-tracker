@@ -26,3 +26,72 @@ The designs were created to the following widths:
 - Weights: 400, 500, 700
 
 > 💎 [Upgrade to Pro](https://www.frontendmentor.io/pro?ref=style-guide) for design file access to see all design details and get hands-on experience using a professional workflow with tools like Figma.
+
+## Design System (Figma <-> Code)
+
+Source of truth is the code tokens in `src/index.css`. The Figma file `Ip address opencode version`
+mirrors them in the variable collection `IP Tracker` (single mode `Light`) plus local styles.
+Figma is the visual spec; the codebase is the deliverable.
+
+### Tokens
+
+| Figma variable      | Value                       | CSS token              | Usage                             |
+| ------------------- | --------------------------- | ---------------------- | --------------------------------- |
+| `color/brand-start` | `#453E99`                   | `--color-brand-start`  | Header gradient start             |
+| `color/brand-end`   | `#5F87F2`                   | `--color-brand-end`    | Header gradient end               |
+| `color/gray-950`    | `#2B2B2B` (hsl(0, 0%, 17%)) | `--color-gray-950`     | Info values, search button        |
+| `color/gray-400`    | `#949494` (hsl(0, 0%, 58%)) | `--color-gray-400`     | Labels, placeholder               |
+| `color/separator`   | `#D8D8D8`                   | `--color-separator`    | Info card separators              |
+| `color/surface`     | `#FFFFFF`                   | `--color-card`         | Card, search input, title text    |
+| `color/map-muted`   | `#F3F1F2`                   | `--color-muted` (near) | Map placeholder background        |
+| `radius/search`     | `14`                        | `--radius-xl`          | Search input/button outer corners |
+| `radius/card`       | `16`                        | `rounded-[16px]`       | Info card corners                 |
+
+Card shadow: Figma effect style `IP Tracker/Card Shadow` (0, 10, blur 22, 14% black);
+code uses Tailwind `shadow-lg` (visually equivalent, not tokenised).
+
+### Typography (Figma text styles)
+
+| Figma style              | Spec                     | Code                                     |
+| ------------------------ | ------------------------ | ---------------------------------------- |
+| `IP Tracker/Title`       | Rubik Regular 30/36      | `text-3xl font-medium` (Rubik 500)       |
+| `IP Tracker/Label`       | Rubik Bold 12/16, +1.2px | `text-xs font-bold tracking-[0.1em]`     |
+| `IP Tracker/Value`       | Rubik Regular 26/30      | `text-[26px] leading-[30px] font-medium` |
+| `IP Tracker/Placeholder` | Rubik Regular 18/24      | search Input `text-lg leading-6`         |
+
+Notes: Rubik Medium (500) is not available in the installed Figma fonts (Regular/Bold only),
+so Figma styles use Regular while the code uses 500 for title/values. Text style fills cannot be
+set through the Figma Plugin API in dynamic-page mode, so colours are bound as variables on the
+text nodes themselves instead of inside the styles.
+
+### Frames
+
+- `IP Address Tracker - Desktop` — 1440x800. Header 280 tall, info card 1110x160 centred on the
+  header edge, separators at x=442/720/997.
+- `IP Address Tracker - Mobile` — 375x828. Header 300 tall, centred stacked info card.
+
+Both frames are static layers (no Figma components yet). The pattern layers are the project
+assets (`src/assets/pattern-bg-*.png`); the map layers are crops of the design JPGs, including
+the baked-in location pin.
+
+### Known divergences (design vs code)
+
+- The code map is still a placeholder (`#map` with `bg-muted`); there is no live map yet.
+  Parity numbers therefore cover the header + card region only.
+- The mobile design screenshot shows a filled IP in the search input; the app correctly shows
+  the empty placeholder state.
+- Separators in code are absolute overlays 18px before each column (75px tall, matching Figma);
+  the mockup offsets vary (-18/0/+18px), so columns 3-4 differ by up to 36px.
+- `SpaceX Starlink` stays on one line on desktop in code (it fits the 210px value box);
+  the mockup wraps it to two lines.
+- The map crops contain the bottom fragment of the original design card hidden under our card;
+  visible as a ghost if the card is moved in Figma.
+
+### Sync workflow
+
+1. Compare tokens: Figma variables (`figma_get_variables` / `figma_export_tokens`) vs `@theme`
+   in `src/index.css`. Change the CSS first, then mirror into Figma.
+2. Export both Figma frames as PNG (`figma_export_assets`).
+3. Screenshot the running app at 1440x800 and 375x828 (Playwright, sample values injected),
+   then pixel-diff the header + card region against the Figma exports.
+4. Fix code classes/tokens only — never copy generated absolute-position CSS from design tools.

@@ -76,6 +76,7 @@
   /* Frontend Mentor design tokens (Docs/style-guide.md) */
   --color-gray-950: hsl(0 0% 17%);
   --color-gray-400: hsl(0 0% 58%);
+  --color-separator: #d8d8d8;
 
   /* Header background. The measured gradient below the image is the fallback
      for a slow or failed image load; the asset itself carries the geometric

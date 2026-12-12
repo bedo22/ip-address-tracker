@@ -15,12 +15,12 @@ const FIELDS = [
 export default function App() {
   return (
     <div className="flex min-h-svh flex-col">
-      <header className="header-pattern relative px-6 pt-8 pb-32">
+      <header className="header-pattern relative px-6 pt-8 pb-37.5 md:pb-32.5">
         <h1 className="mb-6 text-center text-3xl font-medium text-white">IP Address Tracker</h1>
 
         <form
           role="search"
-          className="mx-auto flex w-full max-w-xl"
+          className="mx-auto flex w-full max-w-146.25"
           onSubmit={(e) => e.preventDefault()}
         >
           <label htmlFor="search" className="sr-only">
@@ -42,17 +42,19 @@ export default function App() {
       </header>
 
       <main className="relative flex flex-1 flex-col">
-        <div className="absolute inset-x-6 top-0 z-10 mx-auto max-w-3xl -translate-y-1/2">
+        <div className="absolute inset-x-6 top-0 z-10 mx-auto max-w-277.5 -translate-y-46 md:-translate-y-1/2">
           <Card variant="floating">
-            <dl className="flex flex-col gap-6 md:flex-row md:gap-0">
+            <dl className="flex flex-col gap-2.25 text-center md:flex-row md:gap-0 md:text-left">
               {FIELDS.map((field, index) => (
                 <div key={field.term} className="flex flex-1 md:items-stretch">
                   {index > 0 && (
-                    <div className="mx-6 hidden md:block">
-                      <Separator orientation="vertical" />
+                    <div className="relative hidden md:block md:w-0">
+                      <div className="absolute top-1.75 -left-4.5 flex h-18.75">
+                        <Separator orientation="vertical" tone="separator" />
+                      </div>
                     </div>
                   )}
-                  <div className="md:flex md:flex-1 md:justify-center">
+                  <div className="md:flex md:flex-1">
                     <DescriptionItem term={field.term}>{field.value}</DescriptionItem>
                   </div>
                 </div>
