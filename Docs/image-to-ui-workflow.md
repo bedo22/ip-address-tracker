@@ -261,10 +261,12 @@ re-scan the same landmark/band → record the delta. Worked examples from this r
 
 - **Separators invisible in app**: row scan found zero runs. Cause: separator inside a
   `block` wrapper has height 0 (`self-stretch` needs a flex parent). Fix: flex parent, then
-  final form = absolute overlay (`-left-[18px]`, 75px) so it stops consuming layout width.
+  final form = absolute overlay (75px tall) so it stops consuming layout width.
 - **Columns phase-shifted +49px**: in-flow separator wrappers (49px each) pushed every column
   after the first. Fix: overlay separators (width 0 wrapper) — text pitch/starts returned to
-  design positions (separators landed at 443/702/962 vs design 442/720/997).
+  design positions. A uniform -18px overlay still placed separators at 443/702/962 vs design
+  442/720/997; per-column offsets (-18px/0/+18px) then matched all three, verified by rescanning
+  the same row.
 - **Mobile card offset**: measured card top 170 vs design 171 after translating by 46% of
   card height from a 300px header — validated, no change needed.
 

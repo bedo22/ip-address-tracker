@@ -49,7 +49,11 @@ export default function App() {
                 <div key={field.term} className="flex flex-1 md:items-stretch">
                   {index > 0 && (
                     <div className="relative hidden md:block md:w-0">
-                      <div className="absolute top-1.75 -left-4.5 flex h-18.75">
+                      <div
+                        className={`absolute top-1.75 flex h-18.75 ${
+                          index === 1 ? "-left-4.5" : index === 2 ? "left-0" : "left-4.5"
+                        }`}
+                      >
                         <Separator orientation="vertical" tone="separator" />
                       </div>
                     </div>
