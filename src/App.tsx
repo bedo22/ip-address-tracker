@@ -15,8 +15,8 @@ const FIELDS = [
 export default function App() {
   return (
     <div className="flex min-h-svh flex-col">
-      <header className="header-pattern relative px-6 pt-7 pb-38.5 md:pt-8 md:pb-32">
-        <h1 className="mb-6 text-center text-3xl font-medium text-white md:mb-6.5">
+      <header className="header-pattern relative px-6 pt-6.5 pb-38.5 md:pt-8 md:pb-32">
+        <h1 className="mb-8 text-center text-2xl leading-7.5 font-medium text-white md:mb-6.5 md:text-3xl md:leading-9">
           IP Address Tracker
         </h1>
 
@@ -46,7 +46,7 @@ export default function App() {
       <main className="relative flex flex-1 flex-col">
         <div className="absolute inset-x-6 top-0 z-10 mx-auto -mt-32 max-w-277.5 md:mt-0 md:-translate-y-1/2">
           <Card variant="floating">
-            <dl className="flex flex-col gap-2.25 text-center md:flex-row md:gap-0 md:text-left">
+            <dl className="flex flex-col gap-4.5 text-center md:flex-row md:gap-0 md:text-left">
               {FIELDS.map((field, index) => (
                 <div key={field.term} className="flex flex-1 md:items-stretch">
                   {index > 0 && (
@@ -61,7 +61,7 @@ export default function App() {
                     </div>
                   )}
                   <div
-                    className={`md:flex md:flex-1 ${
+                    className={`w-full md:flex md:flex-1 ${
                       index === 1
                         ? "md:pl-4.25"
                         : index === 2

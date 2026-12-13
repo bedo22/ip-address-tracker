@@ -59,6 +59,10 @@ code uses Tailwind `shadow-lg` (visually equivalent, not tokenised).
 | `IP Tracker/Value`       | Rubik Regular 26/30      | `text-[26px] leading-[30px] font-medium` |
 | `IP Tracker/Placeholder` | Rubik Regular 18/24      | search Input `text-lg leading-6`         |
 
+Mobile uses a smaller type scale measured from the mobile mockup (cap heights and glyph
+widths, not the desktop scale): title 25px, values 20px, labels 11px without extra tracking.
+In code these are the base (below `md`) sizes: `text-2xl`, `text-[20px]`, `text-[11px]`.
+
 Notes: Rubik Medium (500) is not available in the installed Figma fonts (Regular/Bold only),
 so Figma styles use Regular while the code uses 500 for title/values. Text style fills cannot be
 set through the Figma Plugin API in dynamic-page mode, so colours are bound as variables on the

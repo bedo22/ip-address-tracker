@@ -352,25 +352,27 @@ Rubik Medium (removing the largest noise source), the budgets should be tightene
 
 ## Pitfalls cheatsheet
 
-| Symptom                                              | Cause                                                            | Fix                                                                                              |
-| ---------------------------------------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| MCP `Method not found` on connect                    | OpenCode 2026-07-28 probe vs this server                         | `"protocol": "legacy"` in server config                                                          |
-| Tools list suddenly empty                            | Server reconnecting after a config edit                          | Wait for catalog refresh; check log `mcp connected ... tools=N`                                  |
-| `object is not extensible` setting style fills       | Dynamic-page: text-style `fills` setter rejected                 | Styles = typography only; bind colours on nodes                                                  |
-| `Cannot call with documentAccess: dynamic-page`      | Sync `textStyleId` setter                                        | `setTextStyleIdAsync` / `setEffectStyleIdAsync`                                                  |
-| `Required value missing at gradientStops[0].color.a` | Gradient stop colour without alpha                               | Always include `a: 1` in gradient stop colours                                                   |
-| `Invalid option` for corner field                    | Wrong field name                                                 | Use `topLeftRadius` etc.; error message lists valid fields                                       |
-| `Cannot write to node with unloaded font "Inter..."` | `textAutoResize` before font set/load                            | `loadFontAsync` first; set `fontName` before `textAutoResize`                                    |
-| `pnpm`/`opencode` not found                          | Not on PATH on this machine                                      | Use `.\node_modules\.bin\<tool>.cmd`; edit config files directly (preserve unrelated settings)   |
-| PowerShell `Diff` function conflicts                 | `diff` is an alias for `Compare-Object`                          | Name helpers e.g. `PixelStats`/`RegionStats`; use `Write-Host` for stats, return only the bitmap |
-| Ghost card fragment in map area                      | Map crop taken from design JPG includes the design's card bottom | Keep card covering it; document it; re-crop from a map-only source if the card ever moves        |
+| Symptom                                              | Cause                                                                                                                   | Fix                                                                                              |
+| ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| MCP `Method not found` on connect                    | OpenCode 2026-07-28 probe vs this server                                                                                | `"protocol": "legacy"` in server config                                                          |
+| Tools list suddenly empty                            | Server reconnecting after a config edit                                                                                 | Wait for catalog refresh; check log `mcp connected ... tools=N`                                  |
+| `object is not extensible` setting style fills       | Dynamic-page: text-style `fills` setter rejected                                                                        | Styles = typography only; bind colours on nodes                                                  |
+| `Cannot call with documentAccess: dynamic-page`      | Sync `textStyleId` setter                                                                                               | `setTextStyleIdAsync` / `setEffectStyleIdAsync`                                                  |
+| `Required value missing at gradientStops[0].color.a` | Gradient stop colour without alpha                                                                                      | Always include `a: 1` in gradient stop colours                                                   |
+| `Invalid option` for corner field                    | Wrong field name                                                                                                        | Use `topLeftRadius` etc.; error message lists valid fields                                       |
+| `Cannot write to node with unloaded font "Inter..."` | `textAutoResize` before font set/load                                                                                   | `loadFontAsync` first; set `fontName` before `textAutoResize`                                    |
+| `pnpm`/`opencode` not found                          | Not on PATH on this machine                                                                                             | Use `.\node_modules\.bin\<tool>.cmd`; edit config files directly (preserve unrelated settings)   |
+| PowerShell `Diff` function conflicts                 | `diff` is an alias for `Compare-Object`                                                                                 | Name helpers e.g. `PixelStats`/`RegionStats`; use `Write-Host` for stats, return only the bitmap |
+| Ghost card fragment in map area                      | Map crop taken from design JPG includes the design's card bottom                                                        | Keep card covering it; document it; re-crop from a map-only source if the card ever moves        |
+| Mobile fonts look "too big" vs mockup                | Mobile mockup uses a smaller type scale than desktop (title ~25px, values ~20px measured from cap heights/glyph widths) | Measure caps per breakpoint; do not copy the desktop scale down                                  |
+| Mobile values not centered                           | Flex-item wrapper shrink-to-fit: the text container is only as wide as its widest line                                  | Give the wrapper `w-full` below `md` so inherited `text-center` actually centers                 |
 
 ## Open items / next steps (not done yet)
 
 - Real map in code (currently `#map` placeholder) — the only large parity gap left.
 - Figma component sets for SearchBar/InfoCard (frames are static layers today).
-- A committed (asserting) parity test, if screenshot comparison should gate CI — the current
-  spec was temporary by design.
+- Decide whether the visual tests should gate CI; today `ci.yml` runs format/lint/build only,
+  so they are local regression checks.
 - Optional: Lunacy as a viewer only (open a locally saved `.fig`). Not part of this workflow:
   its generated code is absolute CSS without our tokens, and it would fork the source of truth.
 
