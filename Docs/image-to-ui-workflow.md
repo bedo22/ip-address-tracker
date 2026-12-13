@@ -28,6 +28,17 @@ greenfield UI with no reference image (design in code/Figma directly instead).
   in the UI region (header, controls, cards) with band/landmark scans, not only global percentages.
 - **Smallest change that fixes the measured gap.** One hypothesis, one fix, re-measure.
 
+## Roles and why
+
+| Phase            | Agent                                                               | You (human)                                                        | Why this split                                                                     |
+| ---------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
+| 1. Measure       | Pixel-scans the image; writes the measurement table                 | Provide/approve the source image                                   | Mockups are hand-placed; eyeballing caused the first 30px error (search bar width) |
+| 2. Figma frame   | Builds the static spec frame via MCP                                | Open Figma Desktop + run the Desktop Bridge plugin                 | The plugin only runs inside your desktop session; the agent cannot start it        |
+| 3. Design system | Creates/binds tokens and styles from code values                    | Approve token scope; keep the plugin connected                     | Code tokens are the source of truth — Figma mirrors, never invents                 |
+| 4. Code          | Converts spec into the existing components, smallest diffs          | Decide intentional divergences (e.g. placeholder vs filled states) | Production code must stay idiomatic; generated absolute CSS is not merged          |
+| 5. Verify        | Runs screenshots, pixel diffs, and band scans; shows you the images | Review diff images; approve any baseline regeneration              | Numbers prove geometry; your eyes catch plausibility errors numbers miss           |
+| 6. Ship          | Cleans temp artifacts, commits, pushes, opens/updates the PR        | Review and merge                                                   | Commits are the durable record; generated images are not                           |
+
 ## Prerequisites (this machine)
 
 - Node 22 (`node --version`). `pnpm` and the `opencode` CLI are **not** on PATH here — call
@@ -342,8 +353,30 @@ Rubik Medium (removing the largest noise source), the budgets should be tightene
 
 ## Phase 6 — Cleanup and report
 
+### Artifact retention (generated images)
+
+Three tiers, so the repo keeps only what tests actually assert:
+
+| Tier                     | Lives in                                                       | Committed?                   | Lifetime                                                   |
+| ------------------------ | -------------------------------------------------------------- | ---------------------------- | ---------------------------------------------------------- |
+| Asserted baselines       | `tests/visual/homepage.spec.ts-snapshots/` (header crops only) | Yes — the only images in git | Until the design changes; regenerate per §5.5              |
+| Failure evidence         | `test-results/` (Playwright)                                   | No                           | One run — Playwright wipes it next run, which is a feature |
+| Scratch captures/exports | `.tmp/` (gitignored)                                           | No                           | Regenerable from the commands in §5.2/5.5; delete freely   |
+
+Rules:
+
+- One baseline per (project, platform) actually run. The win32/linux copies are identical
+  bytes — that duplication is Playwright's naming tax, not content duplication to "clean up".
+- Never commit full-frame exports; crops only. Current total: 4 files, ~0.5MB. If snapshots
+  grow past ~1MB, revisit the scope of the test, not the storage.
+- Keep at most one before/after pair in `.tmp\parity\before\` when a doc or PR discussion
+  references it; everything else in `.tmp\` is regenerable scratch.
+- Provenance for baselines is text, not images: see
+  `tests/visual/homepage.spec.ts-snapshots/README.md` (source frame, crop, regeneration steps).
+  Never cite a `.tmp\` or `test-results\` path as a durable record — cite the numbers.
+
 - Delete the temporary parity spec; stop the preview server (kill the process listening on
-  4173). Screenshots stay in `.tmp\` (gitignored) as evidence if needed.
+  4173).
 - `git status --short`: list only intended files. (`.gitignore` was already modified before
   this work began — untouched.)
 - Final report must include: what was built, the verification numbers (above), files changed,
