@@ -274,11 +274,71 @@ re-scan the same landmark/band → record the delta. Worked examples from this r
   442/720/997, and glyph scans showed the mockup's text columns themselves are hand-placed
   (starts 197/475/753/1030, not evenly spaced). Per-column offsets for both texts and separators
   then matched the mockup within ~1px, verified by rescanning the same rows.
-- **Mobile card offset**: measured card top 170 vs design 171 after translating by 46% of
-  card height from a 300px header — validated, no change needed.
+- **Mobile card offset**: a fixed `-mt-32` (-128px) from the 300px header bottom places the
+  card top at 172 vs design 171. Note Tailwind v4's bare `translate-y-46` means 46×0.25rem
+  (184px), **not** 46% — that bug slid the mobile card up over the search bar; it was caught
+  by the mobile header visual test (14% of pixels differed) and fixed with the margin above.
 
 Stop when band/landmark errors are ≤ ~2px and remaining diffs are explained by rendering
 (JPEG, font weight, placeholder-vs-filled state). Record what's left in `style-guide.md`.
+
+### 5.5 Committed visual test, thresholds, and their limits
+
+What is committed (`tests/visual/homepage.spec.ts`, both projects): set the project viewport
+(desktop 1440x800, mobile 375x828), `goto("/")` via the config baseURL, inject the design
+sample values (mobile search field filled, matching the Figma state), then
+`expect(page.locator("header")).toHaveScreenshot("homepage-header.png", ...)` with
+`threshold: 0.2` and `maxDiffPixelRatio: 0.01` (desktop) / `0.05` (mobile).
+Baselines are crops of the Figma frame exports (header only, 1440x280 / 375x300),
+committed per project+platform (`homepage-header-desktop-win32.png`,
+`homepage-header-desktop-linux.png`, `homepage-header-mobile-*.png` — identical copies;
+Playwright appends `-<project>-<platform>` to snapshot names).
+
+Run it (on this machine `pnpm` is absent, and the config's webServer spawns `pnpm preview`,
+so start the server yourself first and let `reuseExistingServer` pick it up):
+
+```powershell
+.\node_modules\.bin\vite.cmd preview --port 4173 --host 127.0.0.1   # background
+.\node_modules\.bin\playwright.cmd test tests/visual/homepage.spec.ts
+```
+
+To regenerate baselines after an intentional design change: re-export the Figma frames,
+re-crop the headers, copy to both platform filenames, run, and **inspect the diff image
+before accepting** — a regenerated baseline that silently absorbs a regression is worse
+than no test.
+
+Why scope to the header: a full-frame comparison always fails on the placeholder-vs-photo
+map area (measured full-page diff: 42,823px even with geometry correct). The full-page diff
+remains the one-off diagnostic (5.2/5.3); the committed test guards the region that is
+actually implemented. Why `threshold: 0.2`: pixels whose color differs by ≤20% are ignored,
+which absorbs antialiasing/JPEG/subpixel-text noise while still counting structural changes
+(moved bars/cards, wrong colors). Why the budgets: they are **measured**, not aspirational.
+After geometry fixes, the desktop header diff fell below 1% (of 403,200px); the mobile header
+(112,500px) shows the same absolute glyph-rendering diff (~4,100px, Rubik 500 in code vs
+Regular in Figma) = 3.7%, hence 0.05 there. A ratio budget otherwise punishes small canvases
+for identical rendering noise.
+
+The strongest argument against these thresholds — read before trusting or loosening them:
+
+- **They were fitted to pass.** The budgets were chosen after observing the current
+  rendering diff, not derived from a user-visible tolerance. A budget picked because the
+  test passes can creep upward with every rendering change until it guards nothing.
+- **Pixel ratio is area-blind.** Small but highly visible changes hide inside the allowance
+  (on mobile a 10px search-bar shift is ~1% — under the 5% budget if other noise is low),
+  while large but unimportant noise (font weight) consumes it. The test can pass a real
+  regression and fail a non-change.
+- **Baselines enshrine the Figma frame, right or wrong.** When the Figma text columns were
+  misplaced, a Figma-backed test alone would have locked the wrong positions in. Pixel
+  tests measure consistency between two artifacts, not correctness against the design image;
+  the band/landmark scans in 5.3 remain the primary geometry evidence.
+- **Rendering drift across machines.** Font hinting and color handling differ by OS/browser,
+  so baselines are platform-specific and brittle — the usual failure mode is blindly
+  regenerating baselines (absorbing regressions) or loosening thresholds until the test is
+  decoration.
+
+Mitigations adopted here: budgets are documented with their measured values (this section);
+geometry claims are always backed by band scans against the design JPG; and if Figma gains
+Rubik Medium (removing the largest noise source), the budgets should be tightened, not kept.
 
 ## Phase 6 — Cleanup and report
 

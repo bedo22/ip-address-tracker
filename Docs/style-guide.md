@@ -95,5 +95,6 @@ the baked-in location pin.
 2. Export both Figma frames as PNG (`figma_export_assets`).
 3. Screenshot the running app at 1440x800 and 375x828 (Playwright, sample values injected),
    then pixel-diff the header + card region against the Figma exports. The committed version
-   of this check is `tests/visual/homepage.spec.ts` (header locator vs the Figma header export).
+   of this check is `tests/visual/homepage.spec.ts` (desktop + mobile header locators vs the
+   Figma header exports; thresholds and rationale in Docs/image-to-ui-workflow.md §5.5).
 4. Fix code classes/tokens only — never copy generated absolute-position CSS from design tools.

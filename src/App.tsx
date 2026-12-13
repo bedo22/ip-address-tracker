@@ -15,8 +15,8 @@ const FIELDS = [
 export default function App() {
   return (
     <div className="flex min-h-svh flex-col">
-      <header className="header-pattern relative px-6 pt-8 pb-38.5 md:pb-32">
-        <h1 className="mb-5 text-center text-3xl font-medium text-white md:mb-6.5">
+      <header className="header-pattern relative px-6 pt-7 pb-38.5 md:pt-8 md:pb-32">
+        <h1 className="mb-6 text-center text-3xl font-medium text-white md:mb-6.5">
           IP Address Tracker
         </h1>
 
@@ -44,7 +44,7 @@ export default function App() {
       </header>
 
       <main className="relative flex flex-1 flex-col">
-        <div className="absolute inset-x-6 top-0 z-10 mx-auto max-w-277.5 -translate-y-46 md:-translate-y-1/2">
+        <div className="absolute inset-x-6 top-0 z-10 mx-auto -mt-32 max-w-277.5 md:mt-0 md:-translate-y-1/2">
           <Card variant="floating">
             <dl className="flex flex-col gap-2.25 text-center md:flex-row md:gap-0 md:text-left">
               {FIELDS.map((field, index) => (
