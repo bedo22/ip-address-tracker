@@ -80,8 +80,9 @@ the baked-in location pin.
   Parity numbers therefore cover the header + card region only.
 - The mobile design screenshot shows a filled IP in the search input; the app correctly shows
   the empty placeholder state.
-- Separators in code are absolute overlays (75px tall) with per-column offsets
-  (-18px/0/+18px from each column start), matching the design positions 442/720/997.
+- Desktop text columns use per-field padding offsets so text starts match the mockup at
+  1440px (197/475/753/1030) and separators land at 442/720/997; at other widths the columns
+  flex and drift from the static mockup.
 - `SpaceX Starlink` stays on one line on desktop in code (it fits the 210px value box);
   the mockup wraps it to two lines.
 - The map crops contain the bottom fragment of the original design card hidden under our card;

@@ -10,7 +10,7 @@ const cardVariants = cva("group/card flex flex-col", {
         "bg-card text-card-foreground ring-foreground/10 gap-(--card-spacing) overflow-hidden rounded-xl text-sm ring-1 has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl",
       /** The floating info panel that overlaps the header and the map. */
       floating:
-        "bg-card text-card-foreground gap-0 rounded-[16px] px-6 py-5 shadow-lg md:px-9 md:py-9",
+        "bg-card text-card-foreground gap-0 rounded-[16px] px-6 py-5 shadow-lg md:px-8 md:py-9",
     },
     size: {
       default: "[--card-spacing:--spacing(4)] py-(--card-spacing)",

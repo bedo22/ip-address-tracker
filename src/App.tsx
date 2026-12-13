@@ -51,14 +51,24 @@ export default function App() {
                     <div className="relative hidden md:block md:w-0">
                       <div
                         className={`absolute top-1.75 flex h-18.75 ${
-                          index === 1 ? "-left-4.5" : index === 2 ? "left-0" : "left-4.5"
+                          index === 1 ? "-left-4" : index === 2 ? "left-0" : "left-4"
                         }`}
                       >
                         <Separator orientation="vertical" tone="separator" />
                       </div>
                     </div>
                   )}
-                  <div className="md:flex md:flex-1">
+                  <div
+                    className={`md:flex md:flex-1 ${
+                      index === 1
+                        ? "md:pl-4.25"
+                        : index === 2
+                          ? "md:pl-8.25"
+                          : index === 3
+                            ? "md:pl-12.25"
+                            : ""
+                    }`}
+                  >
                     <DescriptionItem term={field.term}>{field.value}</DescriptionItem>
                   </div>
                 </div>
