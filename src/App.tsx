@@ -15,12 +15,14 @@ const FIELDS = [
 export default function App() {
   return (
     <div className="flex min-h-svh flex-col">
-      <header className="header-pattern relative px-6 pt-8 pb-37.5 md:pb-32.5">
-        <h1 className="mb-6 text-center text-3xl font-medium text-white">IP Address Tracker</h1>
+      <header className="header-pattern relative px-6 pt-8 pb-38.5 md:pb-32">
+        <h1 className="mb-5 text-center text-3xl font-medium text-white md:mb-6.5">
+          IP Address Tracker
+        </h1>
 
         <form
           role="search"
-          className="mx-auto flex w-full max-w-146.25"
+          className="mx-auto flex w-full max-w-138.75"
           onSubmit={(e) => e.preventDefault()}
         >
           <label htmlFor="search" className="sr-only">

@@ -199,6 +199,12 @@ Catches gross layout errors fast. Never the final word.
    projects in parallel).
 3. Run: `.\node_modules\.bin\playwright.cmd test tests/parity.spec.ts`.
 
+The committed version of this test lives at `tests/visual/homepage.spec.ts` and compares only
+the `header` locator against a cropped Figma header baseline (1440x280), because the full-frame
+comparison always fails on the placeholder-vs-photo map area (known divergence). Snapshot
+filenames carry Playwright's `-<project>-<platform>` suffix (win32 locally, linux in CI);
+identical Figma baselines are committed for both.
+
 ### 5.3 Pixel diff + landmark scans
 
 PowerShell diff (name the function something else — `Diff` collides with the `Compare-Object`
