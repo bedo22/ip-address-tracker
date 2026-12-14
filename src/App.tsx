@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { DescriptionItem } from "@/components/ui/description-item"
 import { Input } from "@/components/ui/input"
-import { Separator } from "@/components/ui/separator"
 
 const FIELDS = [
   { term: "IP Address", value: "—" },
@@ -62,31 +61,19 @@ export default function App() {
           <Card variant="floating">
             <dl className="flex flex-col gap-4.5 text-center lg:flex-row lg:gap-0 lg:text-left">
               {FIELDS.map((field, index) => (
-                <div key={field.term} className="flex flex-1 md:items-stretch">
-                  {index > 0 && (
-                    <div className="relative hidden lg:block lg:w-0">
-                      <div
-                        className={`absolute top-1.75 flex h-18.75 ${
-                          index === 1 ? "-left-4" : index === 2 ? "left-0" : "left-4"
-                        }`}
-                      >
-                        <Separator orientation="vertical" tone="separator" />
-                      </div>
-                    </div>
-                  )}
-                  <div
-                    className={`w-full lg:flex lg:flex-1 ${
-                      index === 1
-                        ? "lg:pl-4.25"
-                        : index === 2
-                          ? "lg:pl-8.25"
-                          : index === 3
-                            ? "lg:pl-12.25"
-                            : ""
-                    }`}
-                  >
-                    <DescriptionItem term={field.term}>{field.value}</DescriptionItem>
-                  </div>
+                <div
+                  key={field.term}
+                  className={`flex flex-1 flex-col gap-0.75 lg:gap-3 ${
+                    index === 1
+                      ? "info-separator info-separator--left lg:pl-4.25"
+                      : index === 2
+                        ? "info-separator info-separator--center lg:pl-8.25"
+                        : index === 3
+                          ? "info-separator info-separator--right lg:pl-12.25"
+                          : ""
+                  }`}
+                >
+                  <DescriptionItem term={field.term}>{field.value}</DescriptionItem>
                 </div>
               ))}
             </dl>
