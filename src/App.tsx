@@ -44,13 +44,13 @@ export default function App() {
       </header>
 
       <main className="relative flex flex-1 flex-col">
-        <div className="absolute inset-x-6 top-0 z-10 mx-auto -mt-32 max-w-277.5 md:mt-0 md:-translate-y-1/2">
+        <div className="absolute inset-x-6 top-0 z-10 mx-auto -mt-32 max-w-277.5 md:-mt-20 lg:mt-0 lg:-translate-y-1/2">
           <Card variant="floating">
-            <dl className="flex flex-col gap-4.5 text-center md:flex-row md:gap-0 md:text-left">
+            <dl className="flex flex-col gap-4.5 text-center lg:flex-row lg:gap-0 lg:text-left">
               {FIELDS.map((field, index) => (
                 <div key={field.term} className="flex flex-1 md:items-stretch">
                   {index > 0 && (
-                    <div className="relative hidden md:block md:w-0">
+                    <div className="relative hidden lg:block lg:w-0">
                       <div
                         className={`absolute top-1.75 flex h-18.75 ${
                           index === 1 ? "-left-4" : index === 2 ? "left-0" : "left-4"
@@ -61,13 +61,13 @@ export default function App() {
                     </div>
                   )}
                   <div
-                    className={`w-full md:flex md:flex-1 ${
+                    className={`w-full lg:flex lg:flex-1 ${
                       index === 1
-                        ? "md:pl-4.25"
+                        ? "lg:pl-4.25"
                         : index === 2
-                          ? "md:pl-8.25"
+                          ? "lg:pl-8.25"
                           : index === 3
-                            ? "md:pl-12.25"
+                            ? "lg:pl-12.25"
                             : ""
                     }`}
                   >

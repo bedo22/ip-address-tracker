@@ -16,11 +16,11 @@ function DescriptionItem({
   ...props
 }: React.ComponentProps<"div"> & { term: React.ReactNode }) {
   return (
-    <div className={cn("flex flex-col gap-0.75 md:gap-3", className)} {...props}>
-      <dt className="text-[11px] font-bold tracking-normal text-gray-400 uppercase md:text-xs md:tracking-[0.1em]">
+    <div className={cn("flex flex-col gap-0.75 lg:gap-3", className)} {...props}>
+      <dt className="text-[11px] font-bold tracking-normal text-gray-400 uppercase lg:text-xs lg:tracking-[0.1em]">
         {term}
       </dt>
-      <dd className="m-0 text-[20px] leading-[30px] font-medium text-gray-950 md:max-w-[210px] md:text-[26px]">
+      <dd className="m-0 text-[20px] leading-[30px] font-medium text-gray-950 lg:max-w-[210px] lg:text-[26px]">
         {children}
       </dd>
     </div>
