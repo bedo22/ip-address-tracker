@@ -83,6 +83,14 @@ the baked-in location pin.
 
 - The code map is still a placeholder (`#map` with `bg-muted`); there is no live map yet.
   Parity numbers therefore cover the header + card region only.
+- Label contrast: `gray-400` `#949494` on white is 3.03:1, below WCAG AA for 11-12px text
+  (needs 4.5:1; Lighthouse Dec 2026). Least-change fix: darken the token to `#767676`
+  (4.54:1) in code + Figma + baselines. Pending decision — deviates from the mockup token.
+- `<dl>` semantics: `dt`/`dd` are nested three `<div>`s deep (field → inner → DescriptionItem),
+  which fails axe `definition-list`/`dlitem` (spec allows `dt`/`dd` directly in `<dl>` or in
+  one wrapping `<div>`). Options: flatten to one wrapper div per field with a CSS separator
+  (recommended), or drop `dl` semantics to plain divs (smallest change, loses term/value
+  grouping for assistive tech). Pending decision.
 - The mobile design screenshot shows a filled IP in the search input; the app correctly shows
   the empty placeholder state.
 - Desktop text columns use per-field padding offsets so text starts match the mockup at

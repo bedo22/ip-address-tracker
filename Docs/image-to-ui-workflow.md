@@ -351,6 +351,34 @@ Mitigations adopted here: budgets are documented with their measured values (thi
 geometry claims are always backed by band scans against the design JPG; and if Figma gains
 Rubik Medium (removing the largest noise source), the budgets should be tightened, not kept.
 
+### 5.6 Tool policy: Lighthouse and Chrome DevTools MCP
+
+- **Lighthouse (accessibility) — episodic, not a dependency.** Run after any change that
+  touches text, colors, or structure. It is not installed in this repo; run it once via `npx`
+  against the preview server and treat the JSON report as scratch (`.tmp/lighthouse-a11y.json`):
+
+  ```powershell
+  npx lighthouse http://127.0.0.1:4173/ip-address-tracker/ --only-categories=accessibility `
+    --output=json --output-path=.tmp\lighthouse-a11y.json `
+    --chrome-path="C:\Program Files\Google\Chrome\Application\chrome.exe" `
+    --chrome-flags="--headless=new --no-sandbox" --quiet
+  ```
+
+  Record findings as divergences in `style-guide.md` until fixed or explicitly accepted.
+  First run (Dec 2026): score 89 — label contrast (`gray-400` ≈ 3.03:1, needs 4.5:1) and
+  `<dl>` nesting (see pitfalls table).
+
+- **Chrome DevTools MCP — on demand only, never registered by default.** Its unique value
+  over Playwright is interactive debugging: console/network inspection, performance traces,
+  computed-cascade provenance (`get_css_styles`), and exploratory breakpoint checks.
+  Screenshot/resize/evaluate duplicate Playwright, so a permanent registration would tax
+  every session's context for occasional use (the 155-tool lesson, §Prerequisites).
+  If a task needs it (e.g. API integration debugging), enable it project-scoped for that
+  session only, with `--slim --no-usage-statistics` (the server collects usage statistics by
+  default and performance tools can send trace URLs to the CrUX API), then disable it again.
+  Committed verification always stays in Playwright — interactive findings are not evidence
+  until reproduced as a test or a scan.
+
 ## Phase 6 — Cleanup and report
 
 ### Artifact retention (generated images)
