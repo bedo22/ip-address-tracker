@@ -188,7 +188,10 @@
   }
 
   /* Info-card separators as a field pseudo-element so the <dl> markup stays valid
-     (dt/dd directly inside the dl child div). Offsets are from each field start. */
+     (dt/dd directly inside the dl child div). Offsets are from each field start.
+     TODO(api-stage): offsets/paddings are keyed by field index in App.tsx and tuned
+     to the static 4-field, 1110px layout. Revisit when real API values arrive
+     (long values wrap, field order changes) — see PR discussion. */
   .info-separator {
     position: relative;
   }

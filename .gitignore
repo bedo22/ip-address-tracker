@@ -2,6 +2,8 @@
 *.sketch
 *.fig
 *.xd
+# Exception: the tracked Figma source for this project lives in design/Figma/
+!design/Figma/*.fig
 
 # Dependencies
 /node_modules
@@ -55,3 +57,6 @@ Thumbs.db
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# Figma Desktop Bridge plugin (installed locally, not project source)
+/.figma-bridge/
