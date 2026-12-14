@@ -1,12 +1,13 @@
 import { test, expect } from "@playwright/test"
 
-// Visual baselines are the Figma exports cropped to the header, committed at
-// homepage.spec.ts-snapshots/homepage-header-<project>-<platform>.png
-// (see Docs/image-to-ui-workflow.md, Phase 5, for why the comparison is
-// scoped to the header and how the thresholds were chosen).
+// Visual baselines are the Figma exports cropped to the header and the info
+// card, committed at homepage.spec.ts-snapshots/
+// homepage-{header,card}-<project>-<platform>.png (see the provenance README
+// in that folder). The map area is deliberately excluded: it is a photo
+// region in the design and an empty placeholder in the app, so including it
+// would only add noise to the diff.
 test("homepage matches Figma", async ({ page }, testInfo) => {
   const isMobile = testInfo.project.name === "mobile"
-  await page.setViewportSize(isMobile ? { width: 375, height: 828 } : { width: 1440, height: 800 })
   await page.goto("/")
   await page.waitForLoadState("networkidle")
   // Render the same content state as the Figma frames (design sample values).
@@ -26,9 +27,16 @@ test("homepage matches Figma", async ({ page }, testInfo) => {
   // (Rubik 500 in code vs Regular in Figma) measures 4,744px (1.18%) of the
   // desktop header (403,200px) since the label token darkened to #767676 —
   // darker glyph edges cross the threshold more often — and 3.7% of the
-  // mobile header (112,500px). See Docs/image-to-ui-workflow.md, section 5.5.
+  // mobile header (112,500px).
   await expect(page.locator("header")).toHaveScreenshot("homepage-header.png", {
     maxDiffPixelRatio: isMobile ? 0.05 : 0.0125,
+    threshold: 0.2,
+  })
+  // The card carries the most text, so its glyph diff is denser than the
+  // header's: desktop measured 4,995px (2.8% of 177,600px) on win32 Chromium,
+  // hence a 3.5% budget there; mobile keeps the header's 5% budget.
+  await expect(page.locator('[data-slot="card"]')).toHaveScreenshot("homepage-card.png", {
+    maxDiffPixelRatio: isMobile ? 0.05 : 0.035,
     threshold: 0.2,
   })
 })

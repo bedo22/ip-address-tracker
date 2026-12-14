@@ -41,3 +41,21 @@ jobs:
       - run: pnpm run build
         env:
           VITE_IPIFY_API_KEY: ${{ secrets.IPIFY_API_KEY }}
+
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      # The webServer in playwright.config.ts rebuilds before previewing;
+      # the secret env is passed through to that build.
+      - run: pnpm run test:e2e
+        env:
+          VITE_IPIFY_API_KEY: ${{ secrets.IPIFY_API_KEY }}
+
+      - name: Upload Playwright failure artifacts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-test-results
+          path: test-results/
+          retention-days: 7
+          if-no-files-found: ignore

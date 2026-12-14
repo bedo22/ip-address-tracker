@@ -8,8 +8,9 @@ export default defineConfig({
   reporter: [["list"]],
   use: {
     baseURL: "http://localhost:4173/ip-address-tracker/",
-    // Use the installed Chrome instead of downloading Chromium.
-    channel: "chrome",
+    // Bundled Chromium everywhere (CI installs it via
+    // `playwright install --with-deps chromium`); no reliance on a
+    // locally installed Chrome.
     trace: "on-first-retry",
   },
   projects: [
@@ -19,11 +20,17 @@ export default defineConfig({
     },
     {
       name: "mobile",
-      use: { ...devices["Desktop Chrome"], viewport: { width: 375, height: 812 } },
+      use: { ...devices["Desktop Chrome"], viewport: { width: 375, height: 828 } },
     },
   ],
   webServer: {
-    command: "pnpm preview --port 4173",
+    // Build first so a fresh clone works without a manual build step.
+    // Vite is invoked directly via node because pnpm is not on PATH on
+    // the Windows dev machine (CI installs it regardless; the typecheck
+    // is the separate `build` script step there). Vite loads
+    // VITE_IPIFY_API_KEY from .env.local locally or the environment in CI.
+    command:
+      "node node_modules/vite/bin/vite.js build && node node_modules/vite/bin/vite.js preview --port 4173",
     url: "http://localhost:4173/ip-address-tracker/",
     reuseExistingServer: true,
     timeout: 120_000,
