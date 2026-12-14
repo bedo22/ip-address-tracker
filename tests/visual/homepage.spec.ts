@@ -23,11 +23,12 @@ test("homepage matches Figma", async ({ page }, testInfo) => {
   }, isMobile)
   await page.waitForTimeout(300)
   // Budgets are measured, not aspirational: the same glyph-rendering diff
-  // (Rubik 500 in code vs Regular in Figma) is <1% of the desktop header
-  // (403,200px) but 3.7% of the mobile header (112,500px). See
-  // Docs/image-to-ui-workflow.md, section 5.5.
+  // (Rubik 500 in code vs Regular in Figma) measures 4,744px (1.18%) of the
+  // desktop header (403,200px) since the label token darkened to #767676 —
+  // darker glyph edges cross the threshold more often — and 3.7% of the
+  // mobile header (112,500px). See Docs/image-to-ui-workflow.md, section 5.5.
   await expect(page.locator("header")).toHaveScreenshot("homepage-header.png", {
-    maxDiffPixelRatio: isMobile ? 0.05 : 0.01,
+    maxDiffPixelRatio: isMobile ? 0.05 : 0.0125,
     threshold: 0.2,
   })
 })

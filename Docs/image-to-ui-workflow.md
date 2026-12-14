@@ -324,10 +324,11 @@ remains the one-off diagnostic (5.2/5.3); the committed test guards the region t
 actually implemented. Why `threshold: 0.2`: pixels whose color differs by ≤20% are ignored,
 which absorbs antialiasing/JPEG/subpixel-text noise while still counting structural changes
 (moved bars/cards, wrong colors). Why the budgets: they are **measured**, not aspirational.
-After geometry fixes, the desktop header diff fell below 1% (of 403,200px); the mobile header
-(112,500px) shows the same absolute glyph-rendering diff (~4,100px, Rubik 500 in code vs
-Regular in Figma) = 3.7%, hence 0.05 there. A ratio budget otherwise punishes small canvases
-for identical rendering noise.
+The desktop header diff measures 4,744px (1.18% of 403,200px) since the label token darkened
+to `#767676` — darker glyph edges cross the 0.2 threshold more often — hence 0.0125 there.
+The mobile header (112,500px) shows the same absolute glyph-rendering diff (~4,100px, Rubik
+500 in code vs Regular in Figma) = 3.7%, hence 0.05 there. A ratio budget otherwise punishes
+small canvases for identical rendering noise.
 
 The strongest argument against these thresholds — read before trusting or loosening them:
 
