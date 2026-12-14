@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react"
+
 import arrowIcon from "@/assets/icon-arrow.svg"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
@@ -13,6 +15,16 @@ const FIELDS = [
 ] as const
 
 export default function App() {
+  // Shorter placeholder on very small screens so it is not clipped by the button.
+  const [shortPlaceholder, setShortPlaceholder] = useState(false)
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 399px)")
+    const update = () => setShortPlaceholder(query.matches)
+    update()
+    query.addEventListener("change", update)
+    return () => query.removeEventListener("change", update)
+  }, [])
+
   return (
     <div className="flex min-h-svh flex-col">
       <header className="header-pattern relative px-6 pt-6.5 pb-38.5 md:pt-8 md:pb-32">
@@ -34,7 +46,9 @@ export default function App() {
             type="text"
             inputMode="url"
             autoComplete="off"
-            placeholder="Search for any IP address or domain"
+            placeholder={
+              shortPlaceholder ? "Search IP or domain" : "Search for any IP address or domain"
+            }
             variant="search"
           />
           <Button type="submit" variant="search" size="search" aria-label="Search">
@@ -88,8 +102,8 @@ export default function App() {
           Frontend Mentor
         </a>
         . Coded by{" "}
-        <a href="#" className="underline">
-          Your Name Here
+        <a href="https://github.com/bedo22" className="underline">
+          Abdelrahman khaled
         </a>
         .
       </footer>
