@@ -35,17 +35,18 @@ Figma is the visual spec; the codebase is the deliverable.
 
 ### Tokens
 
-| Figma variable      | Value                       | CSS token              | Usage                             |
-| ------------------- | --------------------------- | ---------------------- | --------------------------------- |
-| `color/brand-start` | `#453E99`                   | `--color-brand-start`  | Header gradient start             |
-| `color/brand-end`   | `#5F87F2`                   | `--color-brand-end`    | Header gradient end               |
-| `color/gray-950`    | `#2B2B2B` (hsl(0, 0%, 17%)) | `--color-gray-950`     | Info values, search button        |
-| `color/gray-400`    | `#949494` (hsl(0, 0%, 58%)) | `--color-gray-400`     | Labels, placeholder               |
-| `color/separator`   | `#D8D8D8`                   | `--color-separator`    | Info card separators              |
-| `color/surface`     | `#FFFFFF`                   | `--color-card`         | Card, search input, title text    |
-| `color/map-muted`   | `#F3F1F2`                   | `--color-muted` (near) | Map placeholder background        |
-| `radius/search`     | `14`                        | `--radius-xl`          | Search input/button outer corners |
-| `radius/card`       | `16`                        | `rounded-[16px]`       | Info card corners                 |
+| Figma variable       | Value                       | CSS token              | Usage                              |
+| -------------------- | --------------------------- | ---------------------- | ---------------------------------- |
+| `color/brand-start`  | `#453E99`                   | `--color-brand-start`  | Header gradient start              |
+| `color/brand-end`    | `#5F87F2`                   | `--color-brand-end`    | Header gradient end                |
+| `color/gray-950`     | `#2B2B2B` (hsl(0, 0%, 17%)) | `--color-gray-950`     | Info values, search button         |
+| `color/gray-400`     | `#949494` (hsl(0, 0%, 58%)) | `--color-gray-400`     | Labels, placeholder                |
+| `color/separator`    | `#D8D8D8`                   | `--color-separator`    | Info card separators               |
+| `color/surface`      | `#FFFFFF`                   | `--color-card`         | Card, search input, title text     |
+| `color/map-muted`    | `#F3F1F2`                   | `--color-muted` (near) | Map placeholder background         |
+| `color/button-hover` | `#3F3F3F`                   | `--color-button-hover` | Search button hover (active state) |
+| `radius/search`      | `14`                        | `--radius-xl`          | Search input/button outer corners  |
+| `radius/card`        | `16`                        | `rounded-[16px]`       | Info card corners                  |
 
 Card shadow: Figma effect style `IP Tracker/Card Shadow` (0, 10, blur 22, 14% black);
 code uses Tailwind `shadow-lg` (visually equivalent, not tokenised).
