@@ -101,6 +101,15 @@ the baked-in location pin.
 - The map crops contain the bottom fragment of the original design card hidden under our card;
   visible as a ghost if the card is moved in Figma.
 
+### Behavior states (Stage 4 decisions, not yet implemented)
+
+- **Error**: one generic inline message under the search form (`role="alert"`):
+  "Couldn't load location details. Check the address and try again." — the same copy for
+  every failure; the Last result stays visible on the card and map.
+- **Loading**: submit disabled only (last result stays as-is). No skeleton, no spinner.
+- **Map**: world view on first load, then zoom to the result (flyTo, zoom 13) with the
+  custom SVG pin (`src/assets/icon-location.svg`); no popup on the marker.
+
 ### Sync workflow
 
 1. Compare tokens: Figma variables (`figma_get_variables` / `figma_export_tokens`) vs `@theme`

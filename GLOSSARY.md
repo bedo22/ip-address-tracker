@@ -15,3 +15,7 @@ _Avoid_: My IP, current IP
 **Lookup**:
 One resolution of an IP address, domain, or the Visitor IP into a single result shown on the card and map.
 _Avoid_: Search (that is the user's action), query (ambiguous with the text the user typed)
+
+**Last result**:
+The most recent successful Lookup, kept visible while another Lookup is loading or after one fails. It is replaced only by the next successful Lookup.
+_Avoid_: Cache (implies storage beyond the session), previous data
