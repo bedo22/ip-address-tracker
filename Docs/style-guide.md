@@ -94,6 +94,8 @@ the baked-in location pin.
 - Desktop text columns use per-field padding offsets so text starts match the mockup at
   1440px (197/475/753/1030) and separators land at 442/720/997; at other widths the columns
   flex and drift from the static mockup.
+- Location display uses the region's full name (`Brooklyn, New York 10001`) because the API
+  returns no abbreviation; the mockup's `NY` cannot be derived.
 - `SpaceX Starlink` stays on one line on desktop in code (it fits the 210px value box);
   the mockup wraps it to two lines.
 - The map crops contain the bottom fragment of the original design card hidden under our card;
