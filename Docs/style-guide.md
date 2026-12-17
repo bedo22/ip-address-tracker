@@ -109,6 +109,13 @@ the baked-in location pin.
 - **Loading**: submit disabled only (last result stays as-is). No skeleton, no spinner.
 - **Map**: world view on first load, then zoom to the result (flyTo, zoom 13) with the
   custom SVG pin (`src/assets/icon-location.svg`); no popup on the marker.
+- **Long values**: `overflow-wrap: anywhere` on info values — unbreakable strings (IPv6,
+  long single-word ISPs) wrap mid-token inside their column instead of overflowing or
+  truncating; the card simply grows taller.
+- **Validation**: none client-side beyond the empty check. `lookup()` routes input to
+  `ipAddress` (IPv4/IPv6) or `domain`; everything else is decided by the API response.
+- **Initial-load failure**: the same generic inline error as search failures; the card
+  stays on the `—` placeholders until the first successful Lookup.
 
 ### Sync workflow
 
