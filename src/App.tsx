@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 
 import arrowIcon from "@/assets/icon-arrow.svg"
 import { Button } from "@/components/ui/button"
@@ -13,6 +13,28 @@ const FIELDS = [
   { term: "ISP", value: "—" },
 ] as const
 
+function validateSearchInput(value: string): string | null {
+  const v = value.trim()
+  if (!v) return "Please enter an IP address or domain."
+  if (/\s/.test(v)) return "Spaces aren't allowed — enter one IP address or domain."
+  if (/^[0-9.]+$/.test(v)) {
+    const parts = v.split(".")
+    const valid =
+      parts.length === 4 &&
+      parts.every(
+        (p) =>
+          p !== "" && /^\d+$/.test(p) && Number(p) <= 255 && !(p.length > 1 && p.startsWith("0")),
+      )
+    return valid ? null : "That doesn't look like a valid IPv4 address. Example: 192.168.0.1."
+  }
+  if (v.includes(":")) {
+    return /^[0-9a-fA-F:]+$/.test(v) ? null : "That doesn't look like a valid IPv6 address."
+  }
+  return /^[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)*$/.test(v)
+    ? null
+    : "That doesn't look like a valid domain. Example: example.com."
+}
+
 export default function App() {
   // Shorter placeholder on very small screens so it is not clipped by the button.
   const [shortPlaceholder, setShortPlaceholder] = useState(false)
@@ -23,6 +45,9 @@ export default function App() {
     query.addEventListener("change", update)
     return () => query.removeEventListener("change", update)
   }, [])
+  const [query, setQuery] = useState("")
+  const [error, setError] = useState<string | null>(null)
+  const inputRef = useRef<HTMLInputElement>(null)
 
   return (
     <div className="flex min-h-svh flex-col">
@@ -34,17 +59,41 @@ export default function App() {
         <form
           role="search"
           className="mx-auto flex w-full max-w-138.75"
-          onSubmit={(e) => e.preventDefault()}
+          onSubmit={(e) => {
+            e.preventDefault()
+            const message = validateSearchInput(query)
+            setError(message)
+            if (message) inputRef.current?.focus()
+          }}
         >
           <label htmlFor="search" className="sr-only">
             Search for any IP address or domain
           </label>
           <Input
+            ref={inputRef}
             id="search"
             name="q"
             type="text"
             inputMode="url"
+            enterKeyHint="search"
             autoComplete="off"
+            spellCheck={false}
+            value={query}
+            onChange={(e) => {
+              setQuery(e.target.value)
+              if (error) setError(validateSearchInput(e.target.value))
+            }}
+            onBlur={(e) => {
+              if (e.target.value.trim() !== "") setError(validateSearchInput(e.target.value))
+            }}
+            onKeyDown={(e) => {
+              // Do not submit while an IME composition is being confirmed with Enter.
+              if (e.key === "Enter" && (e.nativeEvent.isComposing || e.keyCode === 229)) {
+                e.preventDefault()
+              }
+            }}
+            aria-invalid={error ? true : false}
+            aria-describedby={error ? "search-error" : undefined}
             placeholder={
               shortPlaceholder ? "Search IP or domain" : "Search for any IP address or domain"
             }
@@ -54,6 +103,15 @@ export default function App() {
             <img src={arrowIcon} alt="" width={11} height={14} />
           </Button>
         </form>
+        {error && (
+          <p
+            id="search-error"
+            role="alert"
+            className="mx-auto mt-2 w-full max-w-138.75 text-sm text-white"
+          >
+            {error}
+          </p>
+        )}
       </header>
 
       <main className="relative flex flex-1 flex-col">

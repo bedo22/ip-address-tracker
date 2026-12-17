@@ -112,8 +112,10 @@ the baked-in location pin.
 - **Long values**: `overflow-wrap: anywhere` on info values — unbreakable strings (IPv6,
   long single-word ISPs) wrap mid-token inside their column instead of overflowing or
   truncating; the card simply grows taller.
-- **Validation**: none client-side beyond the empty check. `lookup()` routes input to
-  `ipAddress` (IPv4/IPv6) or `domain`; everything else is decided by the API response.
+- **Validation**: client-side on submit (and on blur after typing), with a specific message
+  per failure kind, live clearing once fixed, and `aria-invalid`/`aria-describedby` kept in
+  sync with the visible error. No request is sent for empty/invalid input; API failures keep
+  the generic message above. `lookup()` still routes valid input to `ipAddress` or `domain`.
 - **Initial-load failure**: the same generic inline error as search failures; the card
   stays on the `—` placeholders until the first successful Lookup.
 
@@ -128,3 +130,18 @@ the baked-in location pin.
    vs the Figma exports; thresholds and provenance in
    `tests/visual/homepage.spec.ts-snapshots/README.md`).
 4. Fix code classes/tokens only — never copy generated absolute-position CSS from design tools.
+
+### Tooling notes
+
+- **pnpm**: installed globally (`npm i -g pnpm`, into `%APPDATA%\npm`, which is on the User
+  PATH) — plain `pnpm` works in new terminals; agent tool shells may still need that directory
+  prepended to PATH or the `corepack pnpm` fallback (`corepack enable` needs admin rights for
+  `C:\Program Files\nodejs`). Local `node_modules\.bin` binaries remain a fallback.
+- **Accessibility audits**: Lighthouse episodically via `npx lighthouse` against the preview
+  server (report is scratch in `.tmp\`). Chrome DevTools MCP is on-demand only (project-scoped,
+  `--slim`, `--no-usage-statistics`) for console/network/performance debugging — not registered
+  by default; committed verification stays in Playwright.
+- **Modern Web Guidance**: skills installed at `~/.agents/skills/modern-web-guidance` and
+  `~/.claude/skills/modern-web-guidance` (source clone in `.tmp\modern-web-guidance`). Consult
+  before HTML/CSS/client-side JS work; applied here for form validation, accessible error
+  announcement, IME-safe Enter, and `theme-color`/`color-scheme` metas.
