@@ -35,18 +35,19 @@ Figma is the visual spec; the codebase is the deliverable.
 
 ### Tokens
 
-| Figma variable       | Value                       | CSS token              | Usage                              |
-| -------------------- | --------------------------- | ---------------------- | ---------------------------------- |
-| `color/brand-start`  | `#453E99`                   | `--color-brand-start`  | Header gradient start              |
-| `color/brand-end`    | `#5F87F2`                   | `--color-brand-end`    | Header gradient end                |
-| `color/gray-950`     | `#2B2B2B` (hsl(0, 0%, 17%)) | `--color-gray-950`     | Info values, search button         |
-| `color/gray-400`     | `#949494` (hsl(0, 0%, 58%)) | `--color-gray-400`     | Labels, placeholder                |
-| `color/separator`    | `#D8D8D8`                   | `--color-separator`    | Info card separators               |
-| `color/surface`      | `#FFFFFF`                   | `--color-card`         | Card, search input, title text     |
-| `color/map-muted`    | `#F3F1F2`                   | `--color-muted` (near) | Map placeholder background         |
-| `color/button-hover` | `#3F3F3F`                   | `--color-button-hover` | Search button hover (active state) |
-| `radius/search`      | `14`                        | `--radius-xl`          | Search input/button outer corners  |
-| `radius/card`        | `16`                        | `rounded-[16px]`       | Info card corners                  |
+| Figma variable       | Value                       | CSS token              | Usage                                              |
+| -------------------- | --------------------------- | ---------------------- | -------------------------------------------------- |
+| `color/brand-start`  | `#453E99`                   | `--color-brand-start`  | Header gradient start                              |
+| `color/brand-end`    | `#5F87F2`                   | `--color-brand-end`    | Header gradient end                                |
+| `color/gray-950`     | `#2B2B2B` (hsl(0, 0%, 17%)) | `--color-gray-950`     | Info values                                        |
+| `color/gray-400`     | `#949494` (hsl(0, 0%, 58%)) | `--color-gray-400`     | Labels, placeholder                                |
+| `color/separator`    | `#D8D8D8`                   | `--color-separator`    | Info card separators                               |
+| `color/surface`      | `#FFFFFF`                   | `--color-card`         | Card, search input, title text                     |
+| `color/map-muted`    | `#F3F1F2`                   | `--color-muted` (near) | Map placeholder background                         |
+| `color/button-hover` | `#3F3F3F`                   | `--color-button-hover` | Search button hover (active state)                 |
+| (direct fill)        | `#000000`                   | `bg-black`             | Search button (source is pure black, not gray-950) |
+| `radius/search`      | `14`                        | `--radius-xl`          | Search input/button outer corners                  |
+| `radius/card`        | `16`                        | `rounded-[16px]`       | Info card corners                                  |
 
 Card shadow: Figma effect style `IP Tracker/Card Shadow` (0, 10, blur 22, 14% black);
 code uses Tailwind `shadow-lg` (visually equivalent, not tokenised).
@@ -125,10 +126,13 @@ the baked-in location pin.
    in `src/index.css`. Change the CSS first, then mirror into Figma.
 2. Export both Figma frames as PNG (`figma_export_assets`).
 3. Screenshot the running app at 1440x800 and 375x828 (Playwright, sample values injected),
-   then pixel-diff the header + card regions against the Figma exports. The committed version
-   of this check is `tests/visual/homepage.spec.ts` (desktop + mobile header and card locators
-   vs the Figma exports; thresholds and provenance in
-   `tests/visual/homepage.spec.ts-snapshots/README.md`).
+   then pixel-diff the header + card + search-button regions against the certified Figma
+   exports. The committed version of this check is `tests/visual/homepage.spec.ts` (desktop +
+   mobile header, card, and button-interior locators vs the Figma exports, plus an icon-
+   centering geometry assertion; thresholds and provenance in
+   `tests/visual/homepage.spec.ts-snapshots/README.md`). The Figma exports themselves are
+   certified against the original design JPGs by `node scripts/design-parity.mjs` before
+   they may become baselines — see `Docs/design-parity.md`.
 4. Fix code classes/tokens only — never copy generated absolute-position CSS from design tools.
 
 ### Tooling notes

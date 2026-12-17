@@ -32,6 +32,31 @@ test("homepage matches Figma", async ({ page }, testInfo) => {
     maxDiffPixelRatio: isMobile ? 0.05 : 0.0125,
     threshold: 0.2,
   })
+  // The arrow is a tiny glyph: a 2–3px shift is only a few dozen pixels and
+  // disappears inside the whole-header budget above. Guard it directly with
+  // a geometry assertion (icon box centered in the button, button is 58x58)
+  // and an inset button-interior screenshot (rounded edges excluded — their
+  // subpixel rendering alone measured ~220 differing pixels). Interior diff
+  // vs the Figma baseline measured 32px (1.5% of 46x46); budget 2.5%.
+  const buttonBox = await page.locator("form button").boundingBox()
+  const iconBox = await page.locator("form button img").boundingBox()
+  expect(buttonBox).not.toBeNull()
+  expect(iconBox).not.toBeNull()
+  if (buttonBox && iconBox) {
+    expect(buttonBox.width).toBe(58)
+    expect(buttonBox.height).toBe(58)
+    expect(
+      Math.abs(iconBox.x + iconBox.width / 2 - (buttonBox.x + buttonBox.width / 2)),
+    ).toBeLessThanOrEqual(1)
+    expect(
+      Math.abs(iconBox.y + iconBox.height / 2 - (buttonBox.y + buttonBox.height / 2)),
+    ).toBeLessThanOrEqual(1)
+    await expect(page).toHaveScreenshot("homepage-search-button.png", {
+      clip: { x: buttonBox.x + 6, y: buttonBox.y + 6, width: 46, height: 46 },
+      maxDiffPixelRatio: 0.025,
+      threshold: 0.2,
+    })
+  }
   // The card carries the most text, so its glyph diff is denser than the
   // header's: desktop measured 4,995px (2.8% of 177,600px) on win32 Chromium,
   // hence a 3.5% budget there; mobile keeps the header's 5% budget.

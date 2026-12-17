@@ -20,7 +20,7 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
         /** Owner of the search-field submit: colour only; dimensions live in `size`. */
         search:
-          "bg-gray-950 text-primary-foreground hover:bg-button-hover focus-visible:ring-gray-950/40",
+          "bg-black text-primary-foreground hover:bg-button-hover focus-visible:ring-gray-950/40",
       },
       size: {
         default:

@@ -51,8 +51,8 @@ export default function App() {
 
   return (
     <div className="flex min-h-svh flex-col">
-      <header className="header-pattern relative px-6 pt-6.5 pb-38.5 md:pt-8 md:pb-32">
-        <h1 className="mb-8 text-center text-2xl leading-7.5 font-medium text-white md:mb-6.5 md:text-3xl md:leading-9">
+      <header className="header-pattern relative px-6 pt-6.5 pb-39.25 md:pt-8 md:pb-32">
+        <h1 className="mb-7.25 text-center text-2xl leading-7.5 font-medium text-white md:mb-6.5 md:text-3xl md:leading-9">
           IP Address Tracker
         </h1>
 
