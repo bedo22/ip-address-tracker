@@ -33,7 +33,10 @@ function validateSearchInput(value: string): string | null {
     const labels = host.split(".")
     const labelsValid =
       host.length <= 253 &&
-      labels.every((l) => l !== "" && l.length <= 63 && !l.startsWith("-") && !l.endsWith("-"))
+      labels.every(
+        (l) =>
+          l !== "" && l.length <= 63 && !l.startsWith("-") && !l.endsWith("-") && !l.includes("_"),
+      )
     return labelsValid ? null : failure
   } catch {
     return failure

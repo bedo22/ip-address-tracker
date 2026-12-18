@@ -119,7 +119,12 @@ the baked-in location pin.
   the generic message above. Syntax checks delegate to the WHATWG `URL` parser (no custom
   regex, no validation library): IPv4/IPv6/domain syntax and IDNA are handled by the platform,
   and only hostname label structure (empty labels, leading/trailing hyphens, lengths) is
-  checked after parsing. `lookup()` still routes valid input to `ipAddress` or `domain`.
+  checked after parsing (including rejecting underscores, which the API also rejects).
+  Checked live against IPify (Dec 2026): the API rejects the same malformed inputs
+  (`422` "Input correct IPv4 or IPv6 address." / "Input correct domain.", `400` for
+  hyphen/underscore domains), but it also rejects shorthand IPv4 (`1.2.3`) that the URL
+  parser canonicalizes — so Stage 4 must send the parsed hostname, not raw input.
+  `lookup()` still routes valid input to `ipAddress` or `domain`.
 - **Initial-load failure**: the same generic inline error as search failures; the card
   stays on the `—` placeholders until the first successful Lookup.
 

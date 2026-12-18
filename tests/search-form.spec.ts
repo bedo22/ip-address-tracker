@@ -50,4 +50,20 @@ test.describe("search form validation", () => {
     await page.keyboard.press("Tab")
     await expect(page.getByRole("alert")).toContainText("valid IPv4")
   })
+
+  test("malformed domains are rejected before any request", async ({ page }) => {
+    let apiRequests = 0
+    await page.route("**geo.ipify.org**", (route) => {
+      apiRequests++
+      return route.abort()
+    })
+    await page.goto("/")
+    const input = page.locator("#search")
+    for (const value of ["a..b", "-bad.com", "ex_ample.com"]) {
+      await input.fill(value)
+      await page.getByRole("button", { name: "Search" }).click()
+      await expect(page.getByRole("alert")).toContainText("valid domain")
+    }
+    expect(apiRequests).toBe(0)
+  })
 })
