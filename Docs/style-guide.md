@@ -116,7 +116,10 @@ the baked-in location pin.
 - **Validation**: client-side on submit (and on blur after typing), with a specific message
   per failure kind, live clearing once fixed, and `aria-invalid`/`aria-describedby` kept in
   sync with the visible error. No request is sent for empty/invalid input; API failures keep
-  the generic message above. `lookup()` still routes valid input to `ipAddress` or `domain`.
+  the generic message above. Syntax checks delegate to the WHATWG `URL` parser (no custom
+  regex, no validation library): IPv4/IPv6/domain syntax and IDNA are handled by the platform,
+  and only hostname label structure (empty labels, leading/trailing hyphens, lengths) is
+  checked after parsing. `lookup()` still routes valid input to `ipAddress` or `domain`.
 - **Initial-load failure**: the same generic inline error as search failures; the card
   stays on the `—` placeholders until the first successful Lookup.
 

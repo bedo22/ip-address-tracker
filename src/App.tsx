@@ -17,22 +17,27 @@ function validateSearchInput(value: string): string | null {
   const v = value.trim()
   if (!v) return "Please enter an IP address or domain."
   if (/\s/.test(v)) return "Spaces aren't allowed — enter one IP address or domain."
-  if (/^[0-9.]+$/.test(v)) {
-    const parts = v.split(".")
-    const valid =
-      parts.length === 4 &&
-      parts.every(
-        (p) =>
-          p !== "" && /^\d+$/.test(p) && Number(p) <= 255 && !(p.length > 1 && p.startsWith("0")),
-      )
-    return valid ? null : "That doesn't look like a valid IPv4 address. Example: 192.168.0.1."
+
+  const failure = v.includes(":")
+    ? "That doesn't look like a valid IPv6 address."
+    : /^[0-9.]+$/.test(v)
+      ? "That doesn't look like a valid IPv4 address. Example: 192.168.0.1."
+      : "That doesn't look like a valid domain. Example: example.com."
+
+  try {
+    // The WHATWG URL parser is the validator: it rejects malformed IPv4/IPv6
+    // hosts and canonicalizes shorthand/octal IPv4 forms to dotted quad.
+    const url = v.includes(":") ? new URL(`http://[${v}]`) : new URL(`https://${v}`)
+    if (v.includes(":")) return null
+    const host = url.hostname.endsWith(".") ? url.hostname.slice(0, -1) : url.hostname
+    const labels = host.split(".")
+    const labelsValid =
+      host.length <= 253 &&
+      labels.every((l) => l !== "" && l.length <= 63 && !l.startsWith("-") && !l.endsWith("-"))
+    return labelsValid ? null : failure
+  } catch {
+    return failure
   }
-  if (v.includes(":")) {
-    return /^[0-9a-fA-F:]+$/.test(v) ? null : "That doesn't look like a valid IPv6 address."
-  }
-  return /^[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)*$/.test(v)
-    ? null
-    : "That doesn't look like a valid domain. Example: example.com."
 }
 
 export default function App() {
