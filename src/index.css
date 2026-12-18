@@ -75,7 +75,9 @@
 
   /* Frontend Mentor design tokens (Docs/style-guide.md) */
   --color-gray-950: hsl(0 0% 17%);
-  --color-gray-400: hsl(0 0% 58%);
+  --color-gray-400: hsl(0 0% 46.3%);
+  --color-separator: #d8d8d8;
+  --color-button-hover: #3f3f3f;
 
   /* Header background. The measured gradient below the image is the fallback
      for a slow or failed image load; the asset itself carries the geometric
@@ -183,6 +185,38 @@
       linear-gradient(to right, var(--color-brand-start), var(--color-brand-end));
     background-position: center;
     background-size: cover;
+  }
+
+  /* Info-card separators as a field pseudo-element so the <dl> markup stays valid
+     (dt/dd directly inside the dl child div). Offsets are from each field start.
+     TODO(api-stage): offsets/paddings are keyed by field index in App.tsx and tuned
+     to the static 4-field, 1110px layout. Revisit when real API values arrive
+     (long values wrap, field order changes) — see PR discussion. */
+  .info-separator {
+    position: relative;
+  }
+  .info-separator::before {
+    content: "";
+    position: absolute;
+    top: 7px;
+    width: 1px;
+    height: 75px;
+    background: var(--color-separator);
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    .info-separator::before {
+      display: block;
+    }
+  }
+  .info-separator--left::before {
+    left: -16px;
+  }
+  .info-separator--center::before {
+    left: 0;
+  }
+  .info-separator--right::before {
+    left: 16px;
   }
 
   @media (min-width: 48rem) {

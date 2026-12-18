@@ -11,7 +11,7 @@ const inputVariants = cva(
         default: "h-8 rounded-lg px-2.5 py-1 text-base md:text-sm",
         /** Leading pill half of the search field; pairs with Button `search`. */
         search:
-          "h-(--search-height) rounded-l-xl rounded-r-none border-0 bg-white px-6 text-lg text-gray-950 dark:bg-white",
+          "h-(--search-height) rounded-l-xl rounded-r-none border-0 bg-white px-6 text-lg leading-6 text-gray-950 placeholder:text-xs placeholder:text-gray-400 dark:bg-white md:placeholder:text-lg",
       },
     },
     defaultVariants: {

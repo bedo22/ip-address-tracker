@@ -2,6 +2,8 @@
 *.sketch
 *.fig
 *.xd
+# Exception: the tracked Figma source for this project lives in design/Figma/
+!design/Figma/*.fig
 
 # Dependencies
 /node_modules
@@ -46,3 +48,15 @@ Thumbs.db
 .pnpm**
 .scaffold
 .npm-cache
+
+# Understand-Anything analysis output (generated, never committed)
+.ua/
+.understand-anything/
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# Figma Desktop Bridge plugin (installed locally, not project source)
+/.figma-bridge/
