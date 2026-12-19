@@ -333,4 +333,47 @@ test.describe("pin not covered by the card (fake API)", () => {
       expect(covered).toBe(false)
     })
   }
+
+  // Regression: on desktop (lg and up) the card is one short row and must
+  // always keep the floating overlap, however long the values are — the
+  // in-flow section switch must never fire there. Desktop project only:
+  // the mobile project viewport (375px) legitimately switches to flow.
+  test("desktop keeps the floating card with long values", async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== "desktop", "desktop viewport only")
+    await page.setViewportSize({ width: 1440, height: 800 })
+    const captured = { searchUrls: [] as string[] }
+    await mockStage4(page, { initial: "success", search: "success" }, captured)
+    await page.unroute("**geo.ipify.org**")
+    await page.route("**geo.ipify.org**", async (route: Route) => {
+      const url = new URL(route.request().url())
+      const isSearch = url.searchParams.has("ipAddress") || url.searchParams.has("domain")
+      return route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify(isSearch ? longFixture : visitorFixture),
+      })
+    })
+    await page.goto("/")
+    await expect(page.locator("#search")).toBeEnabled()
+    await page.locator("#search").fill("8.8.8.8")
+    await page.getByRole("button", { name: "Search" }).click()
+    await expect(page.getByText(longFixture.ip)).toBeVisible()
+    await page.waitForTimeout(1500)
+
+    const position = await page.evaluate(() => {
+      const card = document.querySelector("main > div:first-of-type")
+      return card ? getComputedStyle(card).position : "missing"
+    })
+    expect(position).toBe("absolute")
+
+    const covered = await page.evaluate(() => {
+      const pin = document.querySelector(".leaflet-marker-icon")
+      const card = document.querySelector("main > div:first-of-type")
+      if (!pin || !card) return true
+      const pinRect = pin.getBoundingClientRect()
+      const cardRect = card.getBoundingClientRect()
+      return pinRect.bottom < cardRect.bottom
+    })
+    expect(covered).toBe(false)
+  })
 })

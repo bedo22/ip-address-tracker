@@ -14,34 +14,44 @@ export default function App() {
       ? { lat: result.location.lat, lng: result.location.lng }
       : null
 
-  // The card normally floats over the map (the design's overlap). The pin
-  // rests at the map's vertical centre, so the card must drop into normal
-  // flow as its own section once its content alone would cover the pin —
-  // i.e. when the card's own height passes mapHeight/2 − pinHeight. Card
-  // height is placement-invariant, so measuring it (not the positional
-  // inset, which collapses to ~0 once in flow) avoids the flip-flop a
-  // position-based switch falls into. Hysteresis guards the boundary: enter
-  // flow past the limit, leave it only 24px below, so values hovering at
-  // the edge do not oscillate. Measured live with ResizeObserver.
-  const PIN_HEIGHT = 56
+  // The card normally floats over the map (the design's overlap). Below lg
+  // (the stacked layout) it grows downward when values wrap, and a tall
+  // card would bury the map pin — only then does it drop into normal flow
+  // as its own section above the map. "Too long" is calibrated against the
+  // stacked card's measured heights: the normal four-field card (single-
+  // line values, e.g. 8.8.8.8) is ~314px; a card with long wrapping values
+  // is ~404px. The threshold sits between them so normal results always
+  // keep the floating overlay and only genuinely long content becomes a
+  // section. Hysteresis guards the boundary from oscillating. Desktop
+  // (lg+) always floats: the card is a short single row there. Card height
+  // is measured on the card itself (not the wrapper's padding) and is
+  // placement-invariant.
+  const FLOW_THRESHOLD = 360
   const HYSTERESIS = 24
   const cardRef = useRef<HTMLDivElement>(null)
-  const mapWrapRef = useRef<HTMLDivElement>(null)
   const [cardInFlow, setCardInFlow] = useState(false)
   useEffect(() => {
-    const card = cardRef.current
-    const mapWrap = mapWrapRef.current
-    if (!card || !mapWrap) return
+    const wrapper = cardRef.current
+    if (!wrapper) return
     const update = () => {
-      const limit = mapWrap.getBoundingClientRect().height / 2 - PIN_HEIGHT
+      if (window.innerWidth >= 1024) {
+        setCardInFlow(false)
+        return
+      }
+      const card = wrapper.querySelector("[data-slot=card]") ?? wrapper
       const height = card.getBoundingClientRect().height
-      setCardInFlow((current) => (current ? height > limit - HYSTERESIS : height > limit))
+      setCardInFlow((current) =>
+        current ? height > FLOW_THRESHOLD - HYSTERESIS : height > FLOW_THRESHOLD,
+      )
     }
     update()
     const observer = new ResizeObserver(update)
-    observer.observe(card)
-    observer.observe(mapWrap)
-    return () => observer.disconnect()
+    observer.observe(wrapper)
+    window.addEventListener("resize", update)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener("resize", update)
+    }
   }, [])
 
   // In-flow mode needs z-50 (not the floating z-10): Leaflet paints its
@@ -77,7 +87,10 @@ export default function App() {
           <InfoCard fields={fields} />
         </div>
 
-        <div ref={mapWrapRef} className="flex min-h-0 flex-1 flex-col">
+        {/* z-0 makes this wrapper a stacking context so Leaflet's internal
+            panes (z-index up to 1000) stay inside it and the card's z-10
+            (or z-50 in flow) always paints above the map. */}
+        <div className="relative z-0 flex min-h-0 flex-1 flex-col">
           <IpMap target={target} />
         </div>
       </main>
