@@ -45,11 +45,13 @@ jobs:
       - name: Install Playwright Chromium
         run: pnpm exec playwright install --with-deps chromium
 
-      # The webServer in playwright.config.ts rebuilds before previewing;
-      # the secret env is passed through to that build.
+      # The webServer in playwright.config.ts rebuilds before previewing.
+      # Every committed e2e test mocks the IPify API locally (route
+      # interception), so a dummy key suffices — the real secret is only
+      # needed by the separate build step above and is never spent here.
       - run: pnpm run test:e2e
         env:
-          VITE_IPIFY_API_KEY: ${{ secrets.IPIFY_API_KEY }}
+          VITE_IPIFY_API_KEY: ci-dummy-key
 
       - name: Upload Playwright failure artifacts
         if: failure()

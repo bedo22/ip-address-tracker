@@ -8,7 +8,38 @@ import { test, expect } from "@playwright/test"
 // would only add noise to the diff.
 test("homepage matches Figma", async ({ page }, testInfo) => {
   const isMobile = testInfo.project.name === "mobile"
+  // The initial load is mocked locally so the visual test never spends API
+  // credits and the screenshot doesn't depend on network timing.
+  await page.route("**geo.ipify.org**", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        ip: "192.212.174.101",
+        location: {
+          city: "Brooklyn",
+          region: "NY",
+          postalCode: "10001",
+          timezone: "-05:00",
+          lat: 40.6782,
+          lng: -73.9442,
+        },
+        isp: "SpaceX Starlink",
+      }),
+    }),
+  )
+  await page.route("**tile.openstreetmap.org**", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "image/png",
+      body: Buffer.from(
+        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8Xw8AAwMCAO+ip1sAAAAASUVORK5CYII=",
+        "base64",
+      ),
+    }),
+  )
   await page.goto("/")
+  await expect(page.locator("#search")).toBeEnabled()
   await page.waitForLoadState("networkidle")
   // Render the same content state as the Figma frames (design sample values).
   // On mobile the Figma search field shows the filled IP, not the placeholder.

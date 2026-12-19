@@ -14,7 +14,7 @@ function DescriptionItem({ term, children }: { term: React.ReactNode; children: 
       <dt className="text-[11px] font-bold tracking-normal text-gray-400 uppercase lg:text-xs lg:tracking-[0.1em]">
         {term}
       </dt>
-      <dd className="m-0 text-[20px] leading-[30px] font-medium text-gray-950 lg:max-w-[210px] lg:text-[26px]">
+      <dd className="m-0 text-[20px] leading-[30px] font-medium [overflow-wrap:anywhere] text-gray-950 lg:max-w-[210px] lg:text-[26px]">
         {children}
       </dd>
     </>
