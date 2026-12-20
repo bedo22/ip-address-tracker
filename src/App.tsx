@@ -9,9 +9,17 @@ import { toInfoFields } from "@/lib/format-info"
 export default function App() {
   const { result, isLoading, lookupError, search, clearLookupError } = useIpLookup()
   const fields = toInfoFields(result)
+  // The API response is cast without runtime validation (ipify.ts), so only
+  // finite numbers may reach Leaflet — a null/string coordinate from a
+  // changed proxy contract must not throw inside the map effect.
+  const lat = result?.location?.lat
+  const lng = result?.location?.lng
   const target =
-    result?.location?.lat !== undefined && result?.location?.lng !== undefined
-      ? { lat: result.location.lat, lng: result.location.lng }
+    typeof lat === "number" &&
+    typeof lng === "number" &&
+    Number.isFinite(lat) &&
+    Number.isFinite(lng)
+      ? { lat, lng }
       : null
 
   // The card normally floats over the map (the design's overlap). Below lg

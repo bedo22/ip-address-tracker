@@ -139,6 +139,41 @@ test.describe("stage 4 dynamic integration", () => {
     await expect(page.locator("#search")).toHaveValue("1.2.3")
   })
 
+  test("search accepts a bracketed IPv6 literal and sends it without brackets", async ({
+    page,
+  }) => {
+    const captured = { searchUrls: [] as string[] }
+    await mockStage4(page, { initial: "success", search: "success" }, captured)
+    await page.goto("/")
+    await expect(page.getByText("192.0.2.15")).toBeVisible()
+    await page.locator("#search").fill("[::1]")
+    await page.getByRole("button", { name: "Search" }).click()
+    await expect(page.getByText("8.8.8.8")).toBeVisible()
+    expect(captured.searchUrls).toHaveLength(1)
+    expect(new URL(captured.searchUrls[0]).searchParams.get("ipAddress")).toBe("::1")
+    await expect(page.getByRole("alert")).toBeHidden()
+  })
+
+  test("non-numeric coordinates from the API do not break the map", async ({ page }) => {
+    const captured = { searchUrls: [] as string[] }
+    await mockStage4(page, { initial: "success", search: "success" }, captured)
+    await page.unroute("**geo.ipify.org**")
+    await page.route("**geo.ipify.org**", (route: Route) =>
+      route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          ...visitorFixture,
+          location: { ...visitorFixture.location, lat: null, lng: "east" },
+        }),
+      }),
+    )
+    await page.goto("/")
+    await expect(page.getByText("192.0.2.15")).toBeVisible()
+    await expect(page.locator(".leaflet-marker-icon")).toHaveCount(0)
+    await expect(page.getByRole("alert")).toBeHidden()
+  })
+
   test("network and 429 failures keep the last result with contextual messages", async ({
     page,
   }) => {

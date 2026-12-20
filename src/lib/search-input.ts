@@ -19,17 +19,34 @@ export function parseSearchInput(value: string): SearchInputParse {
   if (/\s/.test(v))
     return { ok: false, message: "Spaces aren't allowed — enter one IP address or domain." }
 
-  const failure = v.includes(":")
-    ? "That doesn't look like a valid IPv6 address."
-    : /^[0-9.]+$/.test(v)
-      ? "That doesn't look like a valid IPv4 address. Example: 192.168.0.1."
-      : "That doesn't look like a valid domain. Example: example.com."
+  // A bracketed IPv6 literal (`[::1]`, the URL notation) is accepted: strip
+  // the outer brackets, then treat the inside as the address. Only when the
+  // inside contains a colon, so `[example.com]` stays invalid.
+  const unbracketed = v.startsWith("[") && v.endsWith("]") ? v.slice(1, -1) : v
+  const candidate = unbracketed.includes(":") ? unbracketed : v
+  // A valid IPv6 form always has at least two colons (`::1`, `1::`, full
+  // form); a single colon (`example.com:8080`, `abc:xyz`) is neither IPv6
+  // nor a domain the API accepts, and gets an accurate generic message.
+  const colonCount = (candidate.match(/:/g) ?? []).length
+  if (colonCount === 1)
+    return {
+      ok: false,
+      message:
+        "That doesn't look like a valid IP address or domain. Example: 192.168.0.1 or example.com.",
+    }
+
+  const failure =
+    colonCount >= 2
+      ? "That doesn't look like a valid IPv6 address."
+      : /^[0-9.]+$/.test(candidate)
+        ? "That doesn't look like a valid IPv4 address. Example: 192.168.0.1."
+        : "That doesn't look like a valid domain. Example: example.com."
 
   try {
-    const url = v.includes(":") ? new URL(`http://[${v}]`) : new URL(`https://${v}`)
+    const url = colonCount >= 2 ? new URL(`http://[${candidate}]`) : new URL(`https://${candidate}`)
     // IPv6: the URL parser already enforced the grammar; hostname is the
     // bracketed form, which the API wants without brackets.
-    if (v.includes(":")) return { ok: true, target: url.hostname.replace(/^\[|\]$/g, "") }
+    if (colonCount >= 2) return { ok: true, target: url.hostname.replace(/^\[|\]$/g, "") }
 
     const host = url.hostname.endsWith(".") ? url.hostname.slice(0, -1) : url.hostname
     const labels = host.split(".")

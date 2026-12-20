@@ -62,7 +62,7 @@ test.describe("search form validation", () => {
     await expect(page.getByRole("alert")).toContainText("valid IPv4")
   })
 
-  test("spaces and non-hex IPv6 characters are rejected", async ({ page }) => {
+  test("spaces and single-colon input are rejected with accurate messages", async ({ page }) => {
     await mockInitialLoad(page)
     await page.goto("/")
     await expect(page.locator("#search")).toBeEnabled()
@@ -72,7 +72,10 @@ test.describe("search form validation", () => {
     await expect(page.getByRole("alert")).toContainText("Spaces aren't allowed")
     await input.fill("abc:xyz")
     await page.getByRole("button", { name: "Search" }).click()
-    await expect(page.getByRole("alert")).toContainText("valid IPv6")
+    await expect(page.getByRole("alert")).toContainText("valid IP address or domain")
+    await input.fill("example.com:8080")
+    await page.getByRole("button", { name: "Search" }).click()
+    await expect(page.getByRole("alert")).toContainText("valid IP address or domain")
   })
 
   test("fixing the input clears the error live", async ({ page }) => {
