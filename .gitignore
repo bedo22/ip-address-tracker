@@ -60,3 +60,6 @@ Thumbs.db
 
 # Figma Desktop Bridge plugin (installed locally, not project source)
 /.figma-bridge/
+
+# CodeGraph index (generated locally, never committed)
+/.codegraph/

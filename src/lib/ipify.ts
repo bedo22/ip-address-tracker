@@ -18,16 +18,34 @@ export interface IpifyResponse {
 }
 
 /**
+ * An API failure carrying its HTTP status as a value, so callers can
+ * distinguish e.g. `429` (rate limit) from a network failure without parsing
+ * message text. Network failures reject with the native `TypeError` from
+ * `fetch` instead and carry no status.
+ */
+export class IpifyRequestError extends Error {
+  readonly status: number
+
+  constructor(status: number) {
+    super(`IPify request failed: ${status}`)
+    this.name = "IpifyRequestError"
+    this.status = status
+  }
+}
+
+/**
  * The single network boundary of this app.
  *
  * Every IPify call goes through here; nothing else knows the base URL or the
  * key. Moving the key server-side later means changing `ipifyBaseUrl` in
  * `src/config.ts` to a proxy path and nothing else — see ADR-0001.
  *
- * @param target An IPv4/IPv6 address or a domain. Omit it to resolve the
- *   caller's own public IP.
+ * @param target A canonical IPv4/IPv6 address or domain (see
+ *   `parseSearchInput`). Omit it to resolve the caller's own public IP.
+ * @param signal Optional abort signal, used to cancel the automatic
+ *   initial load when the component unmounts.
  */
-export async function lookup(target?: string): Promise<IpifyResponse> {
+export async function lookup(target?: string, signal?: AbortSignal): Promise<IpifyResponse> {
   const url = new URL(config.ipifyBaseUrl)
   url.searchParams.set("apiKey", config.apiKey)
 
@@ -39,9 +57,9 @@ export async function lookup(target?: string): Promise<IpifyResponse> {
     )
   }
 
-  const response = await fetch(url)
+  const response = await fetch(url, { signal })
   if (!response.ok) {
-    throw new Error(`IPify request failed: ${response.status}`, { cause: response.statusText })
+    throw new IpifyRequestError(response.status)
   }
 
   return (await response.json()) as IpifyResponse
