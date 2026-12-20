@@ -6,7 +6,7 @@
 
 ## How to run
 
-Requires Node >= 22 and the already-installed dependencies (`@playwright/test` supplies Chromium for image decoding; no new dependencies). On this Windows machine `pnpm` is not on PATH — run `node` directly from the repo root:
+Requires Node >= 22 and the already-installed dependencies (`@playwright/test` supplies Chromium for image decoding; no new dependencies). Run from the repo root:
 
 ```powershell
 node scripts/design-parity.mjs

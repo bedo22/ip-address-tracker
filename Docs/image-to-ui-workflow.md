@@ -212,14 +212,14 @@ Catches gross layout errors fast. Never the final word.
    projects in parallel).
 3. Run: `.\node_modules\.bin\playwright.cmd test tests/parity.spec.ts`.
 
-The committed version of this test lives at `tests/visual/homepage.spec.ts` and compares only
-the `header` locator against a cropped Figma header baseline (1440x280), because the full-frame
-comparison always fails on the placeholder-vs-photo map area (known divergence). Snapshot
-filenames carry Playwright's `-<project>-<platform>` suffix (win32 locally, linux in CI);
-identical Figma baselines are committed for both. Form behavior has its own committed spec
-(`tests/search-form.spec.ts`: empty/invalid submissions show specific errors with synced
-ARIA and send no request; fixing the input clears live). Accessibility is checked
-episodically with Lighthouse (§5.6), not inside the Playwright suite.
+The committed version of this test lives at `tests/visual/homepage.spec.ts` and compares
+only the `header` locator against a cropped Figma header baseline (1440x280), because the
+full-frame comparison always fails on the live-map-vs-photo map area (known divergence).
+Snapshot filenames carry Playwright's `-<project>-<platform>` suffix (win32 locally, linux
+in CI); identical Figma baselines are committed for both. Form behavior has its own spec
+(`tests/search-form.spec.ts`), and Stage 4 behavior/map geometry has `tests/stage4.spec.ts`
+(all API + tile requests mocked locally). Accessibility is checked episodically with
+Lighthouse (§5.6), not inside the Playwright suite.
 
 ### 5.3 Pixel diff + landmark scans
 
@@ -248,7 +248,7 @@ Run three comparisons:
 1. **Figma export vs design JPG** (whole frame) — validates the Figma rebuild itself.
 2. **App screenshot vs design JPG** and **app screenshot vs Figma export**, restricted to the
    **UI region** (desktop y<380, mobile y<480): header + card only. The map area is excluded
-   because in code it is a placeholder (or a live map that will never pixel-match a mockup).
+   because in code it is a live map that will never pixel-match a mockup.
 
 Interpretation rules (learned the hard way):
 
@@ -304,11 +304,11 @@ What is committed (`tests/visual/homepage.spec.ts`, both projects): set the proj
 (desktop 1440x800, mobile 375x828), `goto("/")` via the config baseURL, inject the design
 sample values (mobile search field filled, matching the Figma state), then
 `expect(page.locator("header")).toHaveScreenshot("homepage-header.png", ...)` with
-`threshold: 0.2` and `maxDiffPixelRatio: 0.01` (desktop) / `0.05` (mobile).
-Baselines are crops of the Figma frame exports (header only, 1440x280 / 375x300),
-committed per project+platform (`homepage-header-desktop-win32.png`,
-`homepage-header-desktop-linux.png`, `homepage-header-mobile-*.png` — identical copies;
-Playwright appends `-<project>-<platform>` to snapshot names).
+`threshold: 0.2` and `maxDiffPixelRatio: 0.0125` (desktop) / `0.05` (mobile); the same spec
+also asserts `[data-slot="card"]` (desktop 0.035 / mobile 0.05) and the search-button
+interior (0.025) plus an icon-centering geometry check. Baselines are crops of the Figma
+frame exports (header 1440x280 / 375x300, card, button interior) committed per
+project+platform with Playwright's `-<project>-<platform>` suffix.
 
 Run it (start the preview server yourself first and let `reuseExistingServer` pick it up —
 the config's webServer spawns `pnpm preview`, which needs `pnpm` on PATH):
@@ -323,10 +323,10 @@ re-crop the headers, copy to both platform filenames, run, and **inspect the dif
 before accepting** — a regenerated baseline that silently absorbs a regression is worse
 than no test.
 
-Why scope to the header: a full-frame comparison always fails on the placeholder-vs-photo
-map area (measured full-page diff: 42,823px even with geometry correct). The full-page diff
+Why scope to the header: a full-frame comparison always fails on the live-map-vs-photo map
+area (measured full-page diff: 42,823px even with geometry correct). The full-page diff
 remains the one-off diagnostic (5.2/5.3); the committed test guards the region that is
-actually implemented. Why `threshold: 0.2`: pixels whose color differs by ≤20% are ignored,
+actually deterministic. Why `threshold: 0.2`: pixels whose color differs by ≤20% are ignored,
 which absorbs antialiasing/JPEG/subpixel-text noise while still counting structural changes
 (moved bars/cards, wrong colors). Why the budgets: they are **measured**, not aspirational.
 The desktop header diff measures 4,744px (1.18% of 403,200px) since the label token darkened
@@ -446,20 +446,22 @@ Rules:
 
 ## Current state (Dec 2026)
 
-- Stages A1–A3 / B1–B3 done: setup, semantic structure, and static responsive styling matched
-  to the design at 375/1440 (plus a 320–1440 audit), with the Figma design system bound to
-  the code tokens (see `style-guide.md` for the exchange format).
-- Committed verification: header visual tests (desktop + mobile), search-form validation
-  tests, and episodic Lighthouse accessibility (100 after the contrast and `<dl>` fixes).
-- Next (Stage 4 / B4): Leaflet map + API wiring per the recorded Behavior states in
-  `style-guide.md`. The map is the only large parity gap left.
+- Stages A1–A5 / B1–B4 done: setup, semantic structure, static responsive styling matched to
+  the design at 375/1440 (320–1440 audit), Figma design system bound to code tokens, and
+  Stage 4 — live IPify lookup + Leaflet/OpenStreetMap map (`tests/stage4.spec.ts`).
+- Committed verification: header/card/button visual baselines, search-form validation
+  tests, Stage 4 behavior + map geometry tests, and episodic Lighthouse accessibility (100
+  after the contrast and `<dl>` fixes; rerun needed after the map change).
+- Next (Stage 6 → 7): Hardening close-out (Lighthouse rerun, map a11y review) and Ship
+  (custom README, submit). PR #2 (`feat/stage-4-dynamic-integration`) is open; deploying to
+  Pages happens on merge to `main`.
 
 ## Open items / next steps (not done yet)
 
-- Real map in code (currently `#map` placeholder) — the only large parity gap left.
+- Update to Stage 6/7: rerun Lighthouse after the map change; write the project README.
 - Figma component sets for SearchBar/InfoCard (frames are static layers today).
-- Decide whether the visual tests should gate CI; today `ci.yml` runs format/lint/build only,
-  so they are local regression checks.
+- CI now runs `test:e2e` (see `ci.yml`); visual baselines remain platform-specific (win32/
+  linux copies committed) and are local regression checks.
 - Optional: Lunacy as a viewer only (open a locally saved `.fig`). Not part of this workflow:
   its generated code is absolute CSS without our tokens, and it would fork the source of truth.
 

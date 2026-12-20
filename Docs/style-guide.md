@@ -35,19 +35,19 @@ Figma is the visual spec; the codebase is the deliverable.
 
 ### Tokens
 
-| Figma variable       | Value                       | CSS token              | Usage                                              |
-| -------------------- | --------------------------- | ---------------------- | -------------------------------------------------- |
-| `color/brand-start`  | `#453E99`                   | `--color-brand-start`  | Header gradient start                              |
-| `color/brand-end`    | `#5F87F2`                   | `--color-brand-end`    | Header gradient end                                |
-| `color/gray-950`     | `#2B2B2B` (hsl(0, 0%, 17%)) | `--color-gray-950`     | Info values                                        |
-| `color/gray-400`     | `#949494` (hsl(0, 0%, 58%)) | `--color-gray-400`     | Labels, placeholder                                |
-| `color/separator`    | `#D8D8D8`                   | `--color-separator`    | Info card separators                               |
-| `color/surface`      | `#FFFFFF`                   | `--color-card`         | Card, search input, title text                     |
-| `color/map-muted`    | `#F3F1F2`                   | `--color-muted` (near) | Map placeholder background                         |
-| `color/button-hover` | `#3F3F3F`                   | `--color-button-hover` | Search button hover (active state)                 |
-| (direct fill)        | `#000000`                   | `bg-black`             | Search button (source is pure black, not gray-950) |
-| `radius/search`      | `14`                        | `--radius-xl`          | Search input/button outer corners                  |
-| `radius/card`        | `16`                        | `rounded-[16px]`       | Info card corners                                  |
+| Figma variable       | Value                                           | CSS token              | Usage                                              |
+| -------------------- | ----------------------------------------------- | ---------------------- | -------------------------------------------------- |
+| `color/brand-start`  | `#453E99`                                       | `--color-brand-start`  | Header gradient start                              |
+| `color/brand-end`    | `#5F87F2`                                       | `--color-brand-end`    | Header gradient end                                |
+| `color/gray-950`     | `#2B2B2B` (hsl(0, 0%, 17%))                     | `--color-gray-950`     | Info values                                        |
+| `color/gray-400`     | `#767676` (darkened from `#949494` for WCAG AA) | `--color-gray-400`     | Labels, placeholder                                |
+| `color/separator`    | `#D8D8D8`                                       | `--color-separator`    | Info card separators                               |
+| `color/surface`      | `#FFFFFF`                                       | `--color-card`         | Card, search input, title text                     |
+| `color/map-muted`    | `#F3F1F2`                                       | `--color-muted` (near) | Map background before tiles load                   |
+| `color/button-hover` | `#3F3F3F`                                       | `--color-button-hover` | Search button hover (active state)                 |
+| (direct fill)        | `#000000`                                       | `bg-black`             | Search button (source is pure black, not gray-950) |
+| `radius/search`      | `14`                                            | `--radius-xl`          | Search input/button outer corners                  |
+| `radius/card`        | `16`                                            | `rounded-[16px]`       | Info card corners                                  |
 
 Card shadow: Figma effect style `IP Tracker/Card Shadow` (0, 10, blur 22, 14% black);
 code uses Tailwind `shadow-lg` (visually equivalent, not tokenised).
@@ -82,11 +82,12 @@ the baked-in location pin.
 
 ### Known divergences (design vs code)
 
-- The code map is still a placeholder (`#map` with `bg-muted`); there is no live map yet.
-  Parity numbers therefore cover the header + card region only.
+- The code map is live (Leaflet + OpenStreetMap, `src/components/ip-map.tsx`), so it no longer
+  pixel-matches the design's cropped map photo. Parity assertions cover the header + card
+  region only; the map is checked by behavior tests (`tests/stage4.spec.ts`).
 - Label contrast: `gray-400` darkened from `#949494` (3.03:1, fails WCAG AA) to `#767676`
-  (4.54:1) in code; the Figma variable and visual baselines are synced in the follow-up
-  commit. Small, deliberate deviation from the mockup token for accessibility.
+  (4.54:1) in code; the Figma variable and visual baselines are synced. Small, deliberate
+  deviation from the mockup token for accessibility.
 - `<dl>` semantics: flattened to one wrapper div per field with `dt`/`dd` directly inside
   (separator is a CSS pseudo-element), passing axe `definition-list`/`dlitem`. Lighthouse
   accessibility score is 100 with no failing audits (Dec 2026, code side).
@@ -102,31 +103,63 @@ the baked-in location pin.
 - The map crops contain the bottom fragment of the original design card hidden under our card;
   visible as a ghost if the card is moved in Figma.
 
-### Behavior states (Stage 4 decisions, not yet implemented)
+### Behavior states (Stage 4 — implemented)
 
-- **Error**: one generic inline message under the search form (`role="alert"`):
-  "Couldn't load location details. Check the address and try again." — the same copy for
-  every failure; the Last result stays visible on the card and map.
-- **Loading**: submit disabled only (last result stays as-is). No skeleton, no spinner.
-- **Map**: world view on first load, then zoom to the result (flyTo, zoom 13) with the
-  custom SVG pin (`src/assets/icon-location.svg`); no popup on the marker.
-- **Long values**: `overflow-wrap: anywhere` on info values — unbreakable strings (IPv6,
-  long single-word ISPs) wrap mid-token inside their column instead of overflowing or
-  truncating; the card simply grows taller.
-- **Validation**: client-side on submit (and on blur after typing), with a specific message
-  per failure kind, live clearing once fixed, and `aria-invalid`/`aria-describedby` kept in
-  sync with the visible error. No request is sent for empty/invalid input; API failures keep
-  the generic message above. Syntax checks delegate to the WHATWG `URL` parser (no custom
-  regex, no validation library): IPv4/IPv6/domain syntax and IDNA are handled by the platform,
-  and only hostname label structure (empty labels, leading/trailing hyphens, lengths) is
-  checked after parsing (including rejecting underscores, which the API also rejects).
-  Checked live against IPify (Dec 2026): the API rejects the same malformed inputs
-  (`422` "Input correct IPv4 or IPv6 address." / "Input correct domain.", `400` for
-  hyphen/underscore domains), but it also rejects shorthand IPv4 (`1.2.3`) that the URL
-  parser canonicalizes — so Stage 4 must send the parsed hostname, not raw input.
-  `lookup()` still routes valid input to `ipAddress` or `domain`.
-- **Initial-load failure**: the same generic inline error as search failures; the card
-  stays on the `—` placeholders until the first successful Lookup.
+Code layout: `App` composes only; `useIpLookup` owns lookup state; `SearchForm` owns the
+draft and validation; `parseSearchInput` returns `{ ok, target | message }`; `toInfoFields`
+projects card values; `IpMap` owns Leaflet; `IpifyRequestError` + `toUserErrorMessage`
+classify failures by status/native type, never by parsing text.
+
+- **Initial load**: `lookup()` with no target (Visitor IP) on mount, abortable so
+  StrictMode's mount→unmount→remount cancels the duplicate.
+- **Loading**: input + submit locked while in flight; last result unchanged; no skeleton/spinner.
+- **Error**: one contextual `role="alert"` message under the form, naming the submitted
+  target and whether the last result is still shown. Specific clause only for `429`
+  ("Too many requests…") and network `TypeError` ("No internet connection…"); all else uses
+  the generic contextual sentence. A new search clears it on start; a validation error
+  replaces it.
+- **Initial-load failure**: same contextual error without a target ("Couldn't load your
+  location."); card stays on `—` until the first successful Lookup; a later valid search recovers.
+- **One error slot**: validation error wins over lookup error; failing validation clears
+  the lookup error at the source (`onValidationError`) so it never resurrects after the
+  draft is fixed.
+- **Map**: world view first (`minZoom: 2`, `maxZoom: 19`); `flyTo` zoom 13 only when
+  coordinates change (failure or same place does not move it); custom pin
+  `icon-location.svg` 46×56 anchor `[23, 56]`, moved with `setLatLng`; no popup; zoom
+  controls hidden (wheel/touch/dblclick/keyboard remain); OSM attribution only, no prefix;
+  `role="application"` + `aria-label="Map"`; `map.remove()` on unmount.
+- **Long values**: `overflow-wrap: anywhere` on values. Below `lg` (1024px) a card taller
+  than 360px (measured: normal ~314px, long ~404px; hysteresis 24px) drops into flow as a
+  section above the map with compact header padding, so the pin is never buried. Normal
+  results keep the floating overlay; desktop (≥1024px) always floats.
+- **Validation**: on submit and blur-after-typing; specific message per failure kind,
+  live-clears once fixed; `aria-invalid`/`aria-describedby` synced; no request on invalid
+  input. Syntax delegates to WHATWG `URL` parser (no custom regex/library): IPv4/IPv6/domain
+  and IDNA by the platform; after parsing only hostname-label structure is checked (empty
+  labels, edge hyphens, lengths, underscores). The parser's canonical hostname is sent to
+  `lookup()` (`1.2.3` → `1.2.0.3`, IPv6 unbracketed, no trailing dot) — verified live against
+  IPify (Dec 2026), which rejects the same malformed inputs (`422`/`400`) but also rejects
+  raw shorthand IPv4. IME-safe Enter, `enterKeyHint="search"`, short placeholder below 400px
+  ("Search IP or domain").
+- **Location formatting**: `city, region postalCode` (region full name); empty parts dropped
+  with their separator; missing → `—`; timezone `UTC -08:00`; ISP from `isp` only (not `as.name`).
+
+### Stage 4 verification
+
+- Committed Playwright specs (all API-mocked, zero credits): `tests/stage4.spec.ts`
+  (initial success/failure/recovery, lock, canonical target, 429/network retention,
+  single-slot transitions, long-value overflow, pin geometry at five mobile sizes, desktop
+  floating-card regression), `tests/search-form.spec.ts`, `tests/visual/homepage.spec.ts`.
+- `tests/map-tiles-live.spec.ts`: opt-in (`RUN_LIVE_TILES=1`), real OSM tiles, API still
+  mocked; passed once on both projects.
+- Manual live API smoke test before PR #2: visitor IP, `8.8.8.8`, `example.com` (3 real
+  requests, no personal values recorded).
+- CI: `format:check`, `lint`, `build` (real secret), then `test:e2e` with a **dummy**
+  `VITE_IPIFY_API_KEY` (all committed tests mock locally).
+- Map wrapper is `relative z-0` so Leaflet panes (up to z-1000) stay in its stacking
+  context and the card (`z-10`, or `z-50` in flow) always paints above.
+- Decisions: ADR-0007 (Leaflet + OSM), `project-stages-field-guide.md` §6, `GLOSSARY.md`
+  terms (`Location`, `Visitor IP`, `Lookup`, `Last result`).
 
 ### Sync workflow
 
@@ -145,15 +178,11 @@ the baked-in location pin.
 
 ### Tooling notes
 
-- **pnpm**: installed globally (`npm i -g pnpm`, into `%APPDATA%\npm`, which is on the User
-  PATH) — plain `pnpm` works in new terminals; agent tool shells may still need that directory
-  prepended to PATH or the `corepack pnpm` fallback (`corepack enable` needs admin rights for
-  `C:\Program Files\nodejs`). Local `node_modules\.bin` binaries remain a fallback.
-- **Accessibility audits**: Lighthouse episodically via `npx lighthouse` against the preview
-  server (report is scratch in `.tmp\`). Chrome DevTools MCP is on-demand only (project-scoped,
-  `--slim`, `--no-usage-statistics`) for console/network/performance debugging — not registered
-  by default; committed verification stays in Playwright.
-- **Modern Web Guidance**: skills installed at `~/.agents/skills/modern-web-guidance` and
-  `~/.claude/skills/modern-web-guidance` (source clone in `.tmp\modern-web-guidance`). Consult
-  before HTML/CSS/client-side JS work; applied here for form validation, accessible error
-  announcement, IME-safe Enter, and `theme-color`/`color-scheme` metas.
+- **pnpm**: global (`npm i -g pnpm`, `%APPDATA%\npm` on User PATH) — works in new terminals;
+  agent shells may need that dir prepended or `corepack pnpm`; `node_modules\.bin` remains a fallback.
+- **Accessibility**: Lighthouse episodic (`npx lighthouse`, scratch report in `.tmp\`); Chrome
+  DevTools MCP on-demand only (`--slim --no-usage-statistics`), never registered; committed
+  verification stays in Playwright.
+- **Modern Web Guidance**: skills at `~/.agents/skills/modern-web-guidance` and
+  `~/.claude/skills/modern-web-guidance`; consult before HTML/CSS/client-side JS; applied to
+  form validation, error announcement, IME-safe Enter, and theme metas.
