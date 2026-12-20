@@ -451,14 +451,11 @@ Rules:
   Stage 4 — live IPify lookup + Leaflet/OpenStreetMap map (`tests/stage4.spec.ts`).
 - Committed verification: header/card/button visual baselines, search-form validation
   tests, Stage 4 behavior + map geometry tests, and episodic Lighthouse accessibility (100
-  after the contrast and `<dl>` fixes; rerun needed after the map change).
-- Next (Stage 6 → 7): Hardening close-out (Lighthouse rerun, map a11y review) and Ship
-  (custom README, submit). PR #2 (`feat/stage-4-dynamic-integration`) is open; deploying to
-  Pages happens on merge to `main`.
-
-## Open items / next steps (not done yet)
-
-- Update to Stage 6/7: rerun Lighthouse after the map change; write the project README.
+  after the contrast and `<dl>` fixes; rerun Dec 2026 after the map change — still 100, no
+  failing audits).
+- Stage 6 (Hardening) + Stage 7 (Ship) closed: PR #2 merged to `main`, the app is live on
+  GitHub Pages (https://bedo22.github.io/ip-address-tracker/), and the project README is
+  written. Project is Done; remaining items below are optional follow-ups, not blockers.
 - Figma component sets for SearchBar/InfoCard (frames are static layers today).
 - CI now runs `test:e2e` (see `ci.yml`); visual baselines remain platform-specific (win32/
   linux copies committed) and are local regression checks.
